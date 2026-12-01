@@ -5,7 +5,11 @@ export default function Header() {
     <header className="sticky top-0 z-20 border-b border-line bg-black/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-7">
         <Link to="/" className="flex items-center gap-3 group">
-          <span className="text-2xl leading-none text-pink">影</span>
+          <img
+            src="/profile.jpg"
+            alt="Kage no Tsumi"
+            className="h-9 w-9 rounded-full border border-line object-cover"
+          />
           <div>
             <div className="text-[11px] font-semibold tracking-wider text-pink">
               KAGE NO TSUMI
