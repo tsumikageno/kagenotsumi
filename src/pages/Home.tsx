@@ -6,45 +6,74 @@ export default function Home() {
 
   return (
     <div className="min-h-[calc(100vh-140px)]">
-      {/* Hero */}
+      {/* Hero with banner */}
       <section className="relative overflow-hidden border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-7 sm:py-28">
-          <div className="max-w-3xl">
-            <p className="text-[11px] font-semibold tracking-wider text-pink">
-              OFFICIAL PORTRAIT · KAGE NO TSUMI
-            </p>
-            <h1 className="font-display glow-heading mt-4 text-5xl font-light leading-[0.95] sm:text-7xl">
-              Kage no Tsumi
-            </h1>
-            <p className="mt-3 font-display text-2xl font-light italic text-muted sm:text-3xl">
-              Shadow Sin
-            </p>
-            <p className="mt-8 max-w-xl text-muted leading-relaxed">
-              He is not a hero. He is not a villain. He is the shadow left behind after every sin.
-            </p>
-            <p className="mt-4 max-w-xl text-faint text-sm leading-relaxed">
-              His story is not about becoming good. It is about whether a boy made of sins can still find light.
-            </p>
+        {/* Banner background */}
+        <div className="absolute inset-0">
+          <img
+            src="/banner.jpg"
+            alt=""
+            className="h-full w-full object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+        </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                to="/hub"
-                className="bg-white px-6 py-3 text-xs font-bold tracking-wide text-black transition hover:bg-pink"
-              >
-                READ THE STORIES
-              </Link>
-              <Link
-                to="/write"
-                className="border border-white/30 px-6 py-3 text-xs font-bold tracking-wide text-white transition hover:border-white"
-              >
-                WRITE NEW CHAPTER
-              </Link>
+        <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-7 sm:py-24">
+          <div className="flex flex-col items-start gap-10 md:flex-row md:items-end md:gap-12">
+            {/* Profile portrait */}
+            <div className="shrink-0">
+              <div className="relative border border-line bg-black shadow-[0_0_70px_rgba(242,198,212,0.18),0_0_120px_rgba(255,255,255,0.10)]">
+                <img
+                  src="/profile.jpg"
+                  alt="Official portrait of Kage no Tsumi"
+                  className="block h-auto w-full max-w-[280px] object-contain sm:max-w-[320px]"
+                />
+                <div className="absolute bottom-0 left-0 right-0 border-t border-line bg-black/80 px-4 py-2 text-center">
+                  <p className="text-[10px] tracking-wider text-pink">
+                    OFFICIAL PORTRAIT · KAGE NO TSUMI
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Text */}
+            <div className="max-w-xl">
+              <p className="text-[11px] font-semibold tracking-wider text-pink">
+                KAGE NO TSUMI · SHADOW SIN
+              </p>
+              <h1 className="font-display glow-heading mt-3 text-5xl font-light leading-[0.95] sm:text-7xl">
+                Kage no Tsumi
+              </h1>
+              <p className="mt-3 font-display text-2xl font-light italic text-muted sm:text-3xl">
+                Shadow Sin
+              </p>
+              <p className="mt-6 text-muted leading-relaxed">
+                He is not a hero. He is not a villain. He is the shadow left behind after every sin.
+              </p>
+              <p className="mt-3 text-faint text-sm leading-relaxed">
+                His story is not about becoming good. It is about whether a boy made of sins can still find light.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  to="/hub"
+                  className="bg-white px-6 py-3 text-xs font-bold tracking-wide text-black transition hover:bg-pink"
+                >
+                  READ THE STORIES
+                </Link>
+                <Link
+                  to="/write"
+                  className="border border-white/30 px-6 py-3 text-xs font-bold tracking-wide text-white transition hover:border-white"
+                >
+                  WRITE NEW CHAPTER
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats / Quotes */}
+      {/* Stats */}
       <section className="border-b border-line bg-surface">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-px bg-line sm:grid-cols-3">
           <div className="bg-surface p-8 text-center">
