@@ -27,6 +27,14 @@ export default function Header() {
           <Link to="/hub" className="hover:text-white transition">
             Story Hub
           </Link>
+          <a
+            href="https://kagedeck.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition"
+          >
+            Kage Deck
+          </a>
           <Link
             to="/write"
             className="border border-white/30 px-4 py-2 font-bold tracking-wide text-white transition hover:border-white hover:bg-white hover:text-black"
