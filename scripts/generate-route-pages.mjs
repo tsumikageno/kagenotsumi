@@ -26,7 +26,7 @@ function escapeHtml(value) {
 }
 
 function setMeta(html, attribute, key, value) {
-  const pattern = new RegExp('<meta\\s+[^>]*' + attribute + '=["\\']' + key + '["\\'][^>]*>', 'i')
+  const pattern = new RegExp('<meta\\s+[^>]*' + attribute + '="' + key + '"[^>]*>', 'i')
   const tag = '<meta ' + attribute + '="' + key + '" content="' + escapeHtml(value) + '" />'
   return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', '    ' + tag + '\n  </head>')
 }
