@@ -23,7 +23,7 @@ function RouteMetadata() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\\/+$/, '')
+    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
     const page = pageMetadata[normalizedPath as keyof typeof pageMetadata]
     const isNotFound = !page
     const title = page?.title ?? 'Page Not Found — Kage no Tsumi'
