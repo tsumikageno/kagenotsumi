@@ -205,7 +205,7 @@ export default function About() {
             <p className="mt-2 font-display text-2xl italic text-white">NO CAP. JUST CARRY.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {[
-                { field: 'ign', label: 'IN-GAME NAME', value: 'Kage No Tsumi' },
+                { field: 'ign', label: 'IN-GAME NAME', value: 'No cap. Just Carry.' },
                 { field: 'id', label: 'PLAYER ID · SERVER', value: '1992328694 (17059)' },
               ].map((item) => (
                 <div key={item.field} className="flex min-w-0 items-center justify-between gap-3 border border-line bg-black p-4">
