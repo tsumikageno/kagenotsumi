@@ -13,22 +13,74 @@ export type Chapter = {
 const OFFICIAL_CHAPTERS: Chapter[] = [
   {
     id: 'official-1',
-    title: 'Chapter 1: The First Sin',
-    body: 'Age seven · Kage Clan\n\nHe doesn’t celebrate — he visits the place of his first sin alone.\n\nEvery year he adds one more sin.',
+    title: 'The First Sin',
+    body: `AGE SEVEN · THE KAGE CLAN
+
+There are places a person leaves behind, and places that refuse to let a person go.
+
+On the day he turns seven, the boy does not ask for a celebration. He returns alone to the place where his first sin began.
+
+He remembers the silence more clearly than anything else. Not because nothing happened, but because the world continued as if it had. Somewhere beyond that place, people spoke, doors opened, and another ordinary day carried on. For him, the day never quite ended.
+
+No one gives the moment a name that makes it easier to carry. He learns that a choice can outlive the instant in which it is made. It can follow a person into rooms that have never heard of it. It can become a weight no one else can see.
+
+He is seven. He does not yet understand the shape of a life. He only understands that something has changed, and that pretending otherwise will not change it back.
+
+So he keeps the memory.
+
+Each year, he returns. Each year, another mark is added—not as a trophy, and never as proof of strength. A mark is a reminder: an action happened, a consequence remained, and forgetting would be its own kind of lie.
+
+The first sin does not make him a monster. It makes him a child who has learned too early that innocence can be lost, and that living afterward is its own difficult choice.`,
     isOfficial: true,
     createdAt: '2024-01-01T00:00:00.000Z',
   },
   {
     id: 'official-2',
-    title: 'Chapter 2: The Boy Who Left The Shadows',
-    body: 'Age sixteen · The departure\n\nAt sixteen, he left. Now he works alone. The number follows him anyway.\n\nThe shadow does not follow me. It waits for me to catch up.',
+    title: 'The Boy Who Left the Shadows',
+    body: `AGE SIXTEEN · THE DEPARTURE
+
+At sixteen, he leaves.
+
+The decision does not arrive with a grand speech. There is no audience to witness it, no promise that the road ahead will be kinder. There is only the departure, and the quiet understanding that staying would mean remaining inside a life he could no longer carry in the same way.
+
+The Kage Clan becomes the place behind him. He takes no clean ending with him. The past does not stay where it is placed, and distance is not the same thing as freedom.
+
+Alone, he begins to learn the difference between silence and peace. Silence can be chosen. It can protect a thought until the thought is ready to be faced. But silence can also become a hiding place, and a person can disappear inside it without ever moving.
+
+He works alone. He keeps moving. The number follows.
+
+Sometimes he imagines that a shadow is something cast behind a person, proof that light has reached them. But his own shadow seems to wait ahead, patient and unmoved, as if it knows every road he will take.
+
+He cannot outrun what happened. He can only decide what he does next.
+
+The shadow does not follow me. It waits for me to catch up.`,
     isOfficial: true,
     createdAt: '2024-02-01T00:00:00.000Z',
   },
   {
     id: 'official-3',
-    title: 'Chapter 3: 147 Marks',
-    body: '147 sins. 147 marks.\n\nEvery mark is a choice that cannot be undone.\n\nHis story is not about becoming good. It is about whether a boy made of sins can still find light.',
+    title: '147 Marks',
+    body: `THE COUNT · THE WEIGHT
+
+147 sins. 147 marks.
+
+A number is easier to carry than a memory. It can be repeated without explaining anything. It can be written down, counted, and mistaken for an answer.
+
+But the marks are not a score. They do not measure power, and they do not make the past impressive. Each one stands for a choice that cannot be undone—a point where one road was taken and another was left behind.
+
+Some consequences are visible. Others live quietly in the space between what a person says and what they cannot bring themselves to say. The count does not tell the whole story. It only refuses to let the story be reduced to nothing.
+
+He does not ask the marks to forgive him. He does not call every wound a lesson. Regret alone cannot repair what has been broken, and punishment is not the same as responsibility.
+
+Still, the count leaves room for a question.
+
+If a person is shaped by the things they have done, are they condemned to repeat them? Or can the next choice mean something, even when it cannot erase the last?
+
+This is not a story about becoming innocent again. It is about what remains possible after innocence is gone.
+
+147 marks. No clean slate. No final answer.
+
+Only the next choice.`,
     isOfficial: true,
     createdAt: '2024-03-01T00:00:00.000Z',
   },
