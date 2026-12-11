@@ -113,6 +113,39 @@ export function saveChapter(title: string, body: string, author?: string): Chapt
   return chapter
 }
 
+export function updateChapter(id: string, title: string, body: string, author?: string): Chapter {
+  const raw = localStorage.getItem(CHAPTERS_KEY)
+  const existing: Chapter[] = raw ? JSON.parse(raw) : []
+  const index = existing.findIndex((chapter) => chapter.id === id)
+
+  if (index === -1) {
+    throw new Error('Community page not found.')
+  }
+
+  const updated: Chapter = {
+    ...existing[index],
+    title: title.trim(),
+    body: body.trim(),
+    author: author?.trim() || 'Anonymous',
+  }
+
+  existing[index] = updated
+  localStorage.setItem(CHAPTERS_KEY, JSON.stringify(existing))
+  return updated
+}
+
+export function deleteChapter(id: string): void {
+  const raw = localStorage.getItem(CHAPTERS_KEY)
+  const existing: Chapter[] = raw ? JSON.parse(raw) : []
+  const remaining = existing.filter((chapter) => chapter.id !== id)
+
+  if (remaining.length === existing.length) {
+    throw new Error('Community page not found.')
+  }
+
+  localStorage.setItem(CHAPTERS_KEY, JSON.stringify(remaining))
+}
+
 export function getSinCount(): number {
   try {
     const val = localStorage.getItem(SIN_COUNT_KEY)
