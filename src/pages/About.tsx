@@ -95,7 +95,7 @@ export default function About() {
             </h1>
             <p className="mt-8 max-w-2xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
               Started as one Selena main who wanted a place to play, listen, and write.
-              So I built it. Kage no Tsumi is the shadow name. No cap, just carry is the rule.
+              So I built it. Kage no Tsumi is the shadow name. The rule is simple: NO CAP. JUST CARRY.
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
               {['ONE PLAYER', 'ONE SHADOW NAME', 'ONE RULE'].map((item) => (
@@ -202,7 +202,7 @@ export default function About() {
 
           <div className="mt-10 border-t border-line pt-7">
             <p className="text-[10px] font-bold tracking-[0.2em] text-pink">MLBB PLAYER CARD</p>
-            <p className="mt-2 font-display text-2xl italic text-white">No cap. Just Carry.</p>
+            <p className="mt-2 font-display text-2xl italic text-white">NO CAP. JUST CARRY.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {[
                 { field: 'ign', label: 'IN-GAME NAME', value: 'Kage No Tsumi' },
