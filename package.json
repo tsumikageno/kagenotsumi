@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/generate-route-pages.mjs",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "npm run build && node --test",
+    "test:routes": "node --test"
   },
   "dependencies": {
     "lucide-react": "^1.90.0",
