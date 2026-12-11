@@ -20,7 +20,6 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-7 sm:py-24">
           <div className="flex flex-col items-start gap-10 md:flex-row md:items-end md:gap-12">
-            {/* Profile portrait */}
             <div className="shrink-0">
               <div className="relative border border-line bg-black shadow-[0_0_70px_rgba(242,198,212,0.18),0_0_120px_rgba(255,255,255,0.10)]">
                 <img
@@ -36,7 +35,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Text */}
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold tracking-wider text-pink">
                 KAGE NO TSUMI · IGN · 影
@@ -73,6 +71,39 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pinned pages — clear routes for visitors and search crawlers */}
+      <section aria-labelledby="pinned-pages-title" className="border-b border-line bg-black">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-7">
+          <p className="text-[11px] font-semibold tracking-wider text-pink">START HERE</p>
+          <h2 id="pinned-pages-title" className="font-display mt-2 text-3xl font-light sm:text-4xl">
+            Pinned pages.
+          </h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+            The main paths into Kage no Tsumi — the person, the tools, and the story.
+          </p>
+          <div className="mt-7 grid gap-px bg-line sm:grid-cols-3">
+            <Link to="/about" className="group bg-surface p-6 transition hover:bg-black">
+              <p className="text-[10px] tracking-widest text-faint">01 · PROFILE</p>
+              <h3 className="mt-2 font-display text-2xl transition group-hover:text-pink">About Kage no Tsumi</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">The player behind the name, profile details, and official social links.</p>
+              <span className="mt-5 inline-block text-xs font-bold tracking-wide text-white">MEET THE PLAYER →</span>
+            </Link>
+            <Link to="/hub" className="group bg-surface p-6 transition hover:bg-black">
+              <p className="text-[10px] tracking-widest text-faint">02 · CHRONICLE</p>
+              <h3 className="mt-2 font-display text-2xl transition group-hover:text-pink">The Story Hub</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Enter the official chronicle and explore the shadow left behind.</p>
+              <span className="mt-5 inline-block text-xs font-bold tracking-wide text-white">READ THE CHRONICLE →</span>
+            </Link>
+            <Link to="/ign" className="group bg-surface p-6 transition hover:bg-black">
+              <p className="text-[10px] tracking-widest text-faint">03 · GAMING TOOL</p>
+              <h3 className="mt-2 font-display text-2xl transition group-hover:text-pink">IGN Generator</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Build a gaming name around your role, style, and chosen word.</p>
+              <span className="mt-5 inline-block text-xs font-bold tracking-wide text-white">CREATE A NAME →</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -141,64 +172,30 @@ export default function Home() {
               className="group bg-surface p-8 transition hover:bg-black"
             >
               <div className="text-[10px] tracking-widest text-faint">LIVE · UTILITY</div>
-              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">
-                Kage Deck
-              </div>
-              <p className="mt-3 text-sm text-muted leading-relaxed">
-                Session companion — music and loops that run while you play.
-                Quiet support for the grind.
-              </p>
-              <div className="mt-4 text-xs font-bold tracking-wide text-white">
-                OPEN →
-              </div>
+              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">Kage Deck</div>
+              <p className="mt-3 text-sm text-muted leading-relaxed">Session companion — music and loops that run while you play. Quiet support for the grind.</p>
+              <div className="mt-4 text-xs font-bold tracking-wide text-white">OPEN →</div>
             </a>
 
-            <Link
-              to="/ign"
-              className="group bg-surface p-8 transition hover:bg-black"
-            >
+            <Link to="/ign" className="group bg-surface p-8 transition hover:bg-black">
               <div className="text-[10px] tracking-widest text-faint">LIVE · GAMING</div>
-              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">
-                IGN Generator
-              </div>
-              <p className="mt-3 text-sm text-muted leading-relaxed">
-                Pick a role, add your word, get eight names built for how you play.
-                Share it with the squad.
-              </p>
-              <div className="mt-4 text-xs font-bold tracking-wide text-white">
-                ROLL NAMES →
-              </div>
+              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">IGN Generator</div>
+              <p className="mt-3 text-sm text-muted leading-relaxed">Pick a role, add your word, get eight names built for how you play. Share it with the squad.</p>
+              <div className="mt-4 text-xs font-bold tracking-wide text-white">ROLL NAMES →</div>
             </Link>
 
-            <Link
-              to="/hub"
-              className="group bg-surface p-8 transition hover:bg-black"
-            >
+            <Link to="/hub" className="group bg-surface p-8 transition hover:bg-black">
               <div className="text-[10px] tracking-widest text-faint">LIVE · STORY</div>
-              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">
-                Story Hub
-              </div>
-              <p className="mt-3 text-sm text-muted leading-relaxed">
-                The lore side of the name — chapters of the shadow left behind
-                after every sin. Read, then write your own.
-              </p>
-              <div className="mt-4 text-xs font-bold tracking-wide text-white">
-                READ →
-              </div>
+              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">Story Hub</div>
+              <p className="mt-3 text-sm text-muted leading-relaxed">The lore side of the name — chapters of the shadow left behind after every sin. Read, then write your own.</p>
+              <div className="mt-4 text-xs font-bold tracking-wide text-white">READ →</div>
             </Link>
 
             <div className="bg-surface p-8 opacity-70">
               <div className="text-[10px] tracking-widest text-faint">COMING · GAMING</div>
-              <div className="mt-2 font-display text-2xl text-muted">
-                Next build
-              </div>
-              <p className="mt-3 text-sm text-faint leading-relaxed">
-                Gaming tools and experiments, wired here as they ship.
-                When it carries, you'll see it.
-              </p>
-              <div className="mt-4 text-xs font-bold tracking-wide text-faint">
-                NO CAP, JUST CARRY
-              </div>
+              <div className="mt-2 font-display text-2xl text-muted">Next build</div>
+              <p className="mt-3 text-sm text-faint leading-relaxed">Gaming tools and experiments, wired here as they ship. When it carries, you'll see it.</p>
+              <div className="mt-4 text-xs font-bold tracking-wide text-faint">NO CAP, JUST CARRY</div>
             </div>
           </div>
         </div>
