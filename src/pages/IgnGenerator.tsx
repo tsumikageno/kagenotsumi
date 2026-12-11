@@ -35,7 +35,7 @@ export default function IgnGenerator() {
 
   return (
     <div className="overflow-x-clip">
-      <main className="mx-auto max-w-[1240px] px-4 pb-16 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         {/* Hero */}
         <section className="grid gap-8 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div>
@@ -50,20 +50,20 @@ export default function IgnGenerator() {
               eight names made for how you actually play. No generic random list.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <span className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
+              <span className="rounded-none border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
                 8 NAMES PER ROLL
               </span>
-              <span className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
+              <span className="rounded-none border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
                 ROLE-BASED
               </span>
-              <span className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
+              <span className="rounded-none border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
                 1-CLICK COPY
               </span>
             </div>
           </div>
 
           {/* Generator card - hero */}
-          <div className="h-fit rounded-[18px] border border-line bg-surface p-4 sm:p-5">
+          <div className="h-fit rounded-none border border-line bg-surface p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <p className="text-[11px] font-extrabold tracking-[0.22em]">YOUR BASE</p>
               <span className="text-[11px] text-muted">Optional</span>
@@ -78,7 +78,7 @@ export default function IgnGenerator() {
                 }}
                 placeholder="Selena, Kage, Shadow…"
                 maxLength={16}
-                className="w-full rounded-xl border border-line bg-black px-4 py-3.5 text-[16px] font-bold text-white placeholder:text-[#666] [overflow-wrap:anywhere]"
+                className="w-full rounded-none border border-line bg-black px-4 py-3.5 text-[16px] font-bold text-white placeholder:text-[#666] [overflow-wrap:anywhere]"
               />
             </label>
             <p className="mt-2 text-[12px] leading-relaxed text-muted">
@@ -115,12 +115,12 @@ export default function IgnGenerator() {
                   key={r.id}
                   onClick={() => handleRole(r.id)}
                   aria-pressed={active}
-                  className={`group rounded-2xl border p-3 text-left transition sm:p-3.5 ${
+                  className={`group rounded-none border p-3 text-left transition sm:p-3.5 ${
                     active ? 'border-pink bg-pink text-black' : 'border-line bg-surface hover:border-white/30'
                   }`}
                 >
                   <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-full ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-none ${
                       active ? 'bg-black text-pink' : 'bg-black/60 text-pink'
                     }`}
                   >
@@ -166,7 +166,7 @@ export default function IgnGenerator() {
                 >
                   <span className="flex items-center justify-between">
                     <span className="text-[15px] font-extrabold">{s.name}</span>
-                    {active && <span className="h-2 w-2 rounded-full bg-pink" />}
+                    {active && <span className="h-2 w-2 rounded-none bg-pink" />}
                   </span>
                   <span className="mt-2 block text-[13px] text-muted [overflow-wrap:anywhere]">{s.hint}</span>
                 </button>
@@ -184,7 +184,7 @@ export default function IgnGenerator() {
             </div>
             <button
               onClick={generate}
-              className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[12px] font-bold tracking-wider transition hover:bg-surface-2"
+              className="flex items-center gap-2 rounded-none border border-line bg-surface px-4 py-2.5 text-[12px] font-bold tracking-wider transition hover:bg-surface-2"
             >
               <RefreshCw size={14} /> NEW ROLL
             </button>
@@ -207,7 +207,7 @@ export default function IgnGenerator() {
                 </div>
                 <button
                   onClick={() => copyText(n, () => setCopied(n))}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[12px] font-bold transition ${
+                  className={`flex shrink-0 items-center gap-1.5 rounded-none px-3.5 py-2 text-[12px] font-bold transition ${
                     copied === n ? 'bg-pink text-black' : 'bg-white text-black hover:bg-pink'
                   }`}
                 >

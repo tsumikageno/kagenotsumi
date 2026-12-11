@@ -80,7 +80,7 @@ export default function About() {
   return (
     <div className="overflow-hidden">
       <section className="relative border-b border-line">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_20%,rgba(242,198,212,0.12),transparent_48%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_20%,rgba(255,234,242,0.12),transparent_48%)]" />
         <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-7 sm:py-28 lg:grid-cols-[1.45fr_0.75fr] lg:items-end">
           <div>
             <p className="flex items-center gap-2 text-[10px] font-bold tracking-[0.28em] text-pink">
