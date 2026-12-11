@@ -8,6 +8,7 @@ import Hub from './pages/Hub'
 import Write from './pages/Write'
 import IgnGenerator from './pages/IgnGenerator'
 import Merch from './pages/Merch'
+import NotFound from './pages/NotFound'
 
 const siteUrl = 'https://kagenotsumi.vercel.app'
 
@@ -29,7 +30,7 @@ const pageMetadata: Record<string, { title: string; description: string; noindex
     description: 'Read the Kage no Tsumi chronicle: The First Sin, The Boy Who Left the Shadows, and 147 Marks.',
   },
   '/merch': {
-    title: 'Merch — Kage no Tsumi | No Cap. Just Carry.',
+    title: 'Merch — Kage no Tsumi | NO CAP. JUST CARRY.',
     description: 'Explore the first Kage no Tsumi merchandise concept: a minimal black tee with a quiet chest mark and a bold back statement. Official drop coming soon.',
   },
   '/write': {
@@ -43,10 +44,12 @@ function RouteMetadata() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const page = pageMetadata[pathname] ?? pageMetadata['/']
-    const canonicalUrl = `${siteUrl}${pathname === '/' ? '/' : pathname}`
+    const page = pageMetadata[pathname]
+    const isNotFound = !page
+    const title = page?.title ?? 'Page Not Found — Kage no Tsumi'
+    const description = page?.description ?? 'This page is outside the map. Return to the Kage no Tsumi hub and find your way.'
 
-    document.title = page.title
+    document.title = title
 
     const setMeta = (selector: string, attribute: string, value: string) => {
       let element = document.head.querySelector<HTMLMetaElement>(selector)
@@ -61,21 +64,25 @@ function RouteMetadata() {
       element.setAttribute(attribute, value)
     }
 
-    setMeta('meta[name="description"]', 'content', page.description)
-    setMeta('meta[name="robots"]', 'content', page.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
-    setMeta('meta[property="og:title"]', 'content', page.title)
-    setMeta('meta[property="og:description"]', 'content', page.description)
-    setMeta('meta[property="og:url"]', 'content', canonicalUrl)
-    setMeta('meta[name="twitter:title"]', 'content', page.title)
-    setMeta('meta[name="twitter:description"]', 'content', page.description)
+    setMeta('meta[name="description"]', 'content', description)
+    setMeta('meta[name="robots"]', 'content', page?.noindex || isNotFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
+    setMeta('meta[property="og:title"]', 'content', title)
+    setMeta('meta[property="og:description"]', 'content', description)
+    setMeta('meta[property="og:url"]', 'content', `${siteUrl}${pathname}`)
+    setMeta('meta[name="twitter:title"]', 'content', title)
+    setMeta('meta[name="twitter:description"]', 'content', description)
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (!canonical) {
-      canonical = document.createElement('link')
-      canonical.rel = 'canonical'
-      document.head.appendChild(canonical)
+    if (isNotFound) {
+      canonical?.remove()
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.rel = 'canonical'
+        document.head.appendChild(canonical)
+      }
+      canonical.href = `${siteUrl}${pathname === '/' ? '/' : pathname}`
     }
-    canonical.href = canonicalUrl
   }, [pathname])
 
   return null
@@ -94,6 +101,7 @@ export default function App() {
           <Route path="/hub" element={<Hub />} />
           <Route path="/merch" element={<Merch />} />
           <Route path="/write" element={<Write />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
