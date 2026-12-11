@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import ErrorBoundary from './components/ErrorBoundary'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import pageMetadataConfig from './seo-pages.json'
 import Header from './components/Header'
@@ -129,20 +130,24 @@ function RouteMetadata() {
 }
 
 export default function App() {
+  const location = useLocation()
+
   return (
     <div className="flex min-h-screen flex-col">
       <RouteMetadata />
       <Header />
       <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/ign" element={<IgnGenerator />} />
-          <Route path="/hub" element={<Hub />} />
-          <Route path="/merch" element={<Merch />} />
-          <Route path="/write" element={<Write />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <ErrorBoundary key={location.pathname}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/ign" element={<IgnGenerator />} />
+            <Route path="/hub" element={<Hub />} />
+            <Route path="/merch" element={<Merch />} />
+            <Route path="/write" element={<Write />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </ErrorBoundary>
       </main>
       <Footer />
     </div>
