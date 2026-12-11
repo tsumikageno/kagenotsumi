@@ -39,33 +39,37 @@ export default function Home() {
             {/* Text */}
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold tracking-wider text-pink">
-                KAGE NO TSUMI · SHADOW SIN
+                KAGE NO TSUMI · IGN · 影
               </p>
               <h1 className="font-display glow-heading mt-3 text-5xl font-light leading-[0.95] sm:text-7xl">
-                Kage no Tsumi
+                No cap, Just carry.
               </h1>
               <p className="mt-3 font-display text-2xl font-light italic text-muted sm:text-3xl">
-                Shadow Sin
+                Quiet support. Loud results.
               </p>
               <p className="mt-6 text-muted leading-relaxed">
-                He is not a hero. He is not a villain. He is the shadow left behind after every sin.
+                This is the hub — one name, many builds. Games, tools, and stories under
+                the same shadow. No spotlight needed; the carry speaks for itself.
               </p>
               <p className="mt-3 text-faint text-sm leading-relaxed">
-                His story is not about becoming good. It is about whether a boy made of sins can still find light.
+                Behind the handle is a story world too: he is not a hero, not a villain —
+                the shadow left behind after every sin. Read it below.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/hub"
+                <a
+                  href="https://kagedeck.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-white px-6 py-3 text-xs font-bold tracking-wide text-black transition hover:bg-pink"
                 >
-                  READ THE STORIES
-                </Link>
+                  OPEN KAGE DECK
+                </a>
                 <Link
-                  to="/write"
+                  to="/hub"
                   className="border border-white/30 px-6 py-3 text-xs font-bold tracking-wide text-white transition hover:border-white"
                 >
-                  WRITE NEW CHAPTER
+                  ENTER THE STORY
                 </Link>
               </div>
             </div>
@@ -114,6 +118,72 @@ export default function Home() {
             He speaks little, feels deeply, and protects the innocent in secret.
             If you see his shadow, it is already too late.
           </p>
+        </div>
+      </section>
+
+      {/* The Kit — apps under the name */}
+      <section className="border-t border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-7">
+          <p className="text-[11px] font-semibold tracking-wider text-pink">THE KIT</p>
+          <h2 className="font-display mt-2 text-3xl font-light sm:text-4xl">
+            One name. Every build.
+          </h2>
+          <p className="mt-3 max-w-xl text-sm text-muted leading-relaxed">
+            Not random side projects — tools and stories shipped under the same shadow.
+            Practical where it needs to be, narrative where it counts.
+          </p>
+
+          <div className="mt-8 grid gap-px bg-line sm:grid-cols-3">
+            <a
+              href="https://kagedeck.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-surface p-8 transition hover:bg-black"
+            >
+              <div className="text-[10px] tracking-widest text-faint">LIVE · UTILITY</div>
+              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">
+                Kage Deck
+              </div>
+              <p className="mt-3 text-sm text-muted leading-relaxed">
+                Session companion — music and loops that run while you play.
+                Quiet support for the grind.
+              </p>
+              <div className="mt-4 text-xs font-bold tracking-wide text-white">
+                OPEN →
+              </div>
+            </a>
+
+            <Link
+              to="/hub"
+              className="group bg-surface p-8 transition hover:bg-black"
+            >
+              <div className="text-[10px] tracking-widest text-faint">LIVE · STORY</div>
+              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">
+                Story Hub
+              </div>
+              <p className="mt-3 text-sm text-muted leading-relaxed">
+                The lore side of the name — chapters of the shadow left behind
+                after every sin. Read, then write your own.
+              </p>
+              <div className="mt-4 text-xs font-bold tracking-wide text-white">
+                READ →
+              </div>
+            </Link>
+
+            <div className="bg-surface p-8 opacity-70">
+              <div className="text-[10px] tracking-widest text-faint">COMING · GAMING</div>
+              <div className="mt-2 font-display text-2xl text-muted">
+                Next build
+              </div>
+              <p className="mt-3 text-sm text-faint leading-relaxed">
+                Gaming tools and experiments, wired here as they ship.
+                When it carries, you'll see it.
+              </p>
+              <div className="mt-4 text-xs font-bold tracking-wide text-faint">
+                NO CAP, JUST CARRY
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

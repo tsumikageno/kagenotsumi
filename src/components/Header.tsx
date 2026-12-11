@@ -15,7 +15,7 @@ export default function Header() {
               KAGE NO TSUMI
             </div>
             <div className="text-[10px] tracking-widest text-muted">
-              SHADOW SIN
+              NO CAP, JUST CARRY
             </div>
           </div>
         </Link>
