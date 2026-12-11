@@ -30,7 +30,7 @@ export default function Merch() {
 
         <div>
           <p className="text-[10px] font-semibold tracking-[0.25em] text-[#FFEAF2]">DROP 001 · THE STATEMENT TEE</p>
-          <h2 className="font-display mt-4 text-4xl font-light leading-tight sm:text-5xl">No cap.<br />Just carry.</h2>
+          <h2 className="font-display mt-4 text-4xl font-light leading-tight sm:text-5xl">NO CAP.<br />JUST CARRY.</h2>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted">
             The first drop keeps it simple: a small KAGE NO TSUMI chest mark, a quiet 影
             signature near the hem, and NO CAP. JUST CARRY. across the back.
