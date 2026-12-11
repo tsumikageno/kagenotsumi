@@ -3,7 +3,7 @@ import {
   ArrowUpRight,
   AtSign,
   BookOpen,
-  Instagram,
+  Camera,
   MessageCircle,
   Send,
   Shirt,
@@ -22,7 +22,7 @@ const pages = [
 ]
 
 const socials = [
-  { label: 'Instagram', href: 'https://www.instagram.com/kagenotsumi666/', icon: Instagram },
+  { label: 'Instagram', href: 'https://www.instagram.com/kagenotsumi666/', icon: Camera },
   { label: 'Threads', href: 'https://www.threads.com/@kagenotsumi666', icon: AtSign },
   { label: 'X', href: 'https://x.com/kagenotsumi', icon: X },
   { label: 'Discord', href: 'https://discord.gg/YhYgEdKet', icon: MessageCircle },
