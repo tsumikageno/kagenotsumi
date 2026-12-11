@@ -19,6 +19,7 @@ export default function Header() {
           <NavLink to="/about" className={navClass}>About</NavLink>
           <NavLink to="/ign" className={navClass}>IGN Generator</NavLink>
           <NavLink to="/hub" className={navClass}>Story Hub</NavLink>
+          <NavLink to="/merch" className={navClass}>Merch</NavLink>
           <a href="https://kagedeck.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-muted transition hover:text-white">Kage Deck</a>
           <Link to="/write" className="border border-white/30 px-3 py-2 font-bold tracking-wide text-white transition hover:border-white hover:bg-white hover:text-black sm:px-4">WRITE</Link>
         </nav>

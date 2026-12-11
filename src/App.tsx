@@ -7,6 +7,7 @@ import About from './pages/About'
 import Hub from './pages/Hub'
 import Write from './pages/Write'
 import IgnGenerator from './pages/IgnGenerator'
+import Merch from './pages/Merch'
 
 const siteUrl = 'https://kagenotsumi.vercel.app'
 
@@ -26,6 +27,10 @@ const pageMetadata: Record<string, { title: string; description: string; noindex
   '/hub': {
     title: 'Story Hub — The Shadow Left Behind',
     description: 'Read the Kage no Tsumi chronicle: The First Sin, The Boy Who Left the Shadows, and 147 Marks.',
+  },
+  '/merch': {
+    title: 'Merch — Kage no Tsumi | No Cap. Just Carry.',
+    description: 'Explore the first Kage no Tsumi merchandise concept: a minimal black tee with a quiet chest mark and a bold back statement. Official drop coming soon.',
   },
   '/write': {
     title: 'Write a Community Story — Kage no Tsumi',
@@ -47,8 +52,10 @@ function RouteMetadata() {
       let element = document.head.querySelector<HTMLMetaElement>(selector)
       if (!element) {
         element = document.createElement('meta')
-        const [key, content] = selector.match(/\[(name|property)="([^"]+)"\]/)?.slice(1) ?? []
-        if (key && content) element.setAttribute(key, content)
+        const isProperty = selector.includes('[property=')
+        const key = isProperty ? 'property' : 'name'
+        const content = selector.slice(selector.indexOf('="') + 2, -2)
+        element.setAttribute(key, content)
         document.head.appendChild(element)
       }
       element.setAttribute(attribute, value)
@@ -85,6 +92,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/ign" element={<IgnGenerator />} />
           <Route path="/hub" element={<Hub />} />
+          <Route path="/merch" element={<Merch />} />
           <Route path="/write" element={<Write />} />
         </Routes>
       </main>
