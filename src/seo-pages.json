@@ -1,0 +1,33 @@
+{
+  "/": {
+    "title": "Kage no Tsumi — NO CAP. JUST CARRY.",
+    "description": "The official Kage no Tsumi hub. Explore gaming tools, the IGN generator, and a story world built under one name.",
+    "schemaType": "WebPage"
+  },
+  "/about": {
+    "title": "About Kage no Tsumi — The Player Behind the Name",
+    "description": "Meet Kage no Tsumi, explore the player profile, and find official social links and projects.",
+    "schemaType": "AboutPage"
+  },
+  "/ign": {
+    "title": "IGN Generator — Kage no Tsumi",
+    "description": "Create gaming names with the Kage no Tsumi IGN Generator. Choose a role, add a word, and roll names for your next game identity.",
+    "schemaType": "WebPage"
+  },
+  "/hub": {
+    "title": "Story Hub — The Shadow Left Behind",
+    "description": "Read the Kage no Tsumi chronicle: The First Sin, The Boy Who Left the Shadows, and 147 Marks.",
+    "schemaType": "CollectionPage"
+  },
+  "/merch": {
+    "title": "Merch — Kage no Tsumi | NO CAP. JUST CARRY.",
+    "description": "Explore the first Kage no Tsumi merchandise concept: a minimal black tee with a quiet chest mark and a bold back statement. Official drop coming soon.",
+    "schemaType": "WebPage"
+  },
+  "/write": {
+    "title": "Write a Community Story — Kage no Tsumi",
+    "description": "Contribute a community side story to the Kage no Tsumi Story Hub.",
+    "schemaType": "WebPage",
+    "noindex": true
+  }
+}
