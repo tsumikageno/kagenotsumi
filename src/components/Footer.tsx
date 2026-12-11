@@ -5,6 +5,7 @@ import {
   BookOpen,
   Camera,
   MessageCircle,
+  Mail,
   Send,
   Shirt,
   UserRound,
@@ -62,6 +63,20 @@ export default function Footer() {
               KAGE DECK <ArrowUpRight size={11} />
             </a>
           </nav>
+        </div>
+
+        <div className="mt-7 flex flex-col items-center text-center">
+          <a
+            href="mailto:tsumikageno@gmail.com?subject=Kage%20no%20Tsumi%20%E2%80%94%20Order%20%2F%20Inquiry&body=Hello%20Kage%20no%20Tsumi%2C%0A%0AI%27m%20reaching%20out%20about%3A%20(Order%20%2F%20General%20Inquiry)%0A%0AMessage%3A%0A%0A%0AThank%20you."
+            className="inline-flex items-center gap-2 border border-pink/40 bg-pink/5 px-5 py-3 text-[10px] font-semibold tracking-[0.18em] text-pink transition hover:border-pink hover:bg-pink/10"
+          >
+            <Mail size={14} aria-hidden="true" />
+            CONTACT / PLACE AN ORDER
+            <ArrowUpRight size={11} aria-hidden="true" />
+          </a>
+          <p className="mt-3 text-[10px] text-muted">
+            Orders and inquiries: <a href="mailto:tsumikageno@gmail.com" className="transition hover:text-pink">tsumikageno@gmail.com</a>
+          </p>
         </div>
 
         <nav aria-label="Social links" className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
