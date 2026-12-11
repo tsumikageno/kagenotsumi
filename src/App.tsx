@@ -139,13 +139,13 @@ export default function App() {
       <main className="flex-1">
         <ErrorBoundary key={location.pathname}>
           <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/ign" element={<IgnGenerator />} />
-          <Route path="/hub" element={<Hub />} />
-          <Route path="/merch" element={<Merch />} />
-          <Route path="/write" element={<Write />} />
-          <Route path="*" element={<NotFound />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/ign" element={<IgnGenerator />} />
+            <Route path="/hub" element={<Hub />} />
+            <Route path="/merch" element={<Merch />} />
+            <Route path="/write" element={<Write />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </ErrorBoundary>
       </main>
