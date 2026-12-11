@@ -24,6 +24,9 @@ export default function Header() {
           <Link to="/" className="hover:text-white transition">
             Home
           </Link>
+          <Link to="/ign" className="hover:text-white transition">
+            IGN Generator
+          </Link>
           <Link to="/hub" className="hover:text-white transition">
             Story Hub
           </Link>
