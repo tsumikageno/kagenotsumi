@@ -72,7 +72,7 @@ function RouteMetadata() {
     }
 
     const structuredDataId = 'kage-route-structured-data'
-    let structuredData = document.getElementById(structuredDataId)
+    let structuredData = document.head.querySelector<HTMLScriptElement>(`script#${structuredDataId}`)
     if (isNotFound) {
       structuredData?.remove()
       return
