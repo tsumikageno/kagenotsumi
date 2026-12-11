@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import pageMetadata from './seo-pages.json'
+import pageMetadataConfig from './seo-pages.json'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -12,6 +12,7 @@ import Merch from './pages/Merch'
 import NotFound from './pages/NotFound'
 
 const siteUrl = 'https://kagenotsumi.vercel.app'
+const pageMetadata: Record<string, { title: string; description: string; schemaType: string; noindex?: boolean }> = pageMetadataConfig
 const socialImage = `${siteUrl}/banner.jpg`
 const socialProfiles = [
   'https://www.instagram.com/kagenotsumi666/',
