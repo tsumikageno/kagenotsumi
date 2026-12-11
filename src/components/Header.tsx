@@ -11,7 +11,7 @@ export default function Header() {
           <img src="/profile.jpg" alt="Kage no Tsumi" className="h-9 w-9 rounded-full border border-line object-cover" />
           <span>
             <span className="block text-[11px] font-semibold tracking-wider text-pink">KAGE NO TSUMI</span>
-            <span className="mt-1 block text-[10px] tracking-widest text-muted">NO CAP, JUST CARRY</span>
+            <span className="mt-1 block text-[10px] tracking-widest text-muted">NO CAP. JUST CARRY.</span>
           </span>
         </Link>
         <nav aria-label="Main navigation" className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 text-[10px] tracking-wide sm:gap-x-6 sm:text-[11px]">

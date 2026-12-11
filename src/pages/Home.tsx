@@ -40,7 +40,7 @@ export default function Home() {
                 KAGE NO TSUMI · IGN · 影
               </p>
               <h1 className="font-display glow-heading mt-3 text-5xl font-light leading-[0.95] sm:text-7xl">
-                No cap, Just carry.
+                NO CAP. JUST CARRY.
               </h1>
               <p className="mt-3 font-display text-2xl font-light italic text-muted sm:text-3xl">
                 Quiet support. Loud results.
@@ -195,7 +195,7 @@ export default function Home() {
               <div className="text-[10px] tracking-widest text-faint">COMING · GAMING</div>
               <div className="mt-2 font-display text-2xl text-muted">Next build</div>
               <p className="mt-3 text-sm text-faint leading-relaxed">Gaming tools and experiments, wired here as they ship. When it carries, you'll see it.</p>
-              <div className="mt-4 text-xs font-bold tracking-wide text-faint">NO CAP, JUST CARRY</div>
+              <div className="mt-4 text-xs font-bold tracking-wide text-faint">NO CAP. JUST CARRY.</div>
             </div>
           </div>
         </div>

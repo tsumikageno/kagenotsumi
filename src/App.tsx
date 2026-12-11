@@ -13,7 +13,7 @@ const siteUrl = 'https://kagenotsumi.vercel.app'
 
 const pageMetadata: Record<string, { title: string; description: string; noindex?: boolean }> = {
   '/': {
-    title: 'Kage no Tsumi — No cap, Just carry',
+    title: 'Kage no Tsumi — NO CAP. JUST CARRY.',
     description: 'The official Kage no Tsumi hub. Explore gaming tools, the IGN generator, and a story world built under one name.',
   },
   '/about': {
