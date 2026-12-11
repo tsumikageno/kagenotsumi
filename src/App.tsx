@@ -52,8 +52,10 @@ function RouteMetadata() {
       let element = document.head.querySelector<HTMLMetaElement>(selector)
       if (!element) {
         element = document.createElement('meta')
-        const [key, content] = selector.match(/\\[(name|property)="([^"]+)"\\]/)?.slice(1) ?? []
-        if (key && content) element.setAttribute(key, content)
+        const isProperty = selector.includes('[property=')
+        const key = isProperty ? 'property' : 'name'
+        const content = selector.slice(selector.indexOf('="') + 2, -2)
+        element.setAttribute(key, content)
         document.head.appendChild(element)
       }
       element.setAttribute(attribute, value)
