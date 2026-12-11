@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUpRight, BookOpen, Gamepad2, Music2, PenLine, Sparkles, Swords } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowDown, ArrowUpRight, BookOpen, Copy, Gamepad2, Music2, PenLine, Sparkles, Swords } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const principles = [
@@ -58,11 +59,24 @@ const projects = [
 const socials = [
   { name: 'Instagram', detail: '@kagenotsumi666', href: 'https://www.instagram.com/kagenotsumi666/' },
   { name: 'Threads', detail: '@kagenotsumi666', href: 'https://www.threads.com/@kagenotsumi666' },
+  { name: 'X', detail: '@kagenotsumi', href: 'https://x.com/kagenotsumi' },
   { name: 'Telegram', detail: '@kagenotsumi', href: 'https://t.me/kagenotsumi' },
   { name: 'Discord', detail: 'Join the server', href: 'https://discord.gg/YhYgEdKet' },
 ]
 
 export default function About() {
+  const [copiedField, setCopiedField] = useState<string | null>(null)
+
+  async function copyProfileValue(field: string, value: string) {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopiedField(field)
+      window.setTimeout(() => setCopiedField(null), 1800)
+    } catch {
+      setCopiedField('unavailable')
+    }
+  }
+
   return (
     <div className="overflow-hidden">
       <section className="relative border-b border-line">
@@ -184,6 +198,33 @@ export default function About() {
           <div className="mt-8 flex flex-wrap gap-2">
             <span className="bg-black px-3 py-2 text-[9px] font-bold tracking-[0.14em]">TRAP QUEEN BY DAY</span>
             <span className="bg-black px-3 py-2 text-[9px] font-bold tracking-[0.14em]">HUB BUILDER BY NIGHT</span>
+          </div>
+
+          <div className="mt-10 border-t border-line pt-7">
+            <p className="text-[10px] font-bold tracking-[0.2em] text-pink">MLBB PLAYER CARD</p>
+            <p className="mt-2 font-display text-2xl italic text-white">No cap. Just Carry.</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+                { field: 'ign', label: 'IN-GAME NAME', value: 'Kage No Tsumi' },
+                { field: 'id', label: 'PLAYER ID · SERVER', value: '1992328694 (17059)' },
+              ].map((item) => (
+                <div key={item.field} className="flex min-w-0 items-center justify-between gap-3 border border-line bg-black p-4">
+                  <span className="min-w-0">
+                    <span className="block text-[9px] font-bold tracking-[0.16em] text-faint">{item.label}</span>
+                    <span className="mt-2 block break-all font-mono text-sm text-white">{item.value}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => copyProfileValue(item.field, item.value)}
+                    className="inline-flex shrink-0 items-center gap-2 border border-line px-3 py-2 text-[9px] font-bold tracking-[0.12em] text-pink transition hover:border-pink/60 hover:text-white"
+                    aria-label={`Copy ${item.label.toLowerCase()}`}
+                  >
+                    <Copy size={13} /> {copiedField === item.field ? 'COPIED' : 'COPY'}
+                  </button>
+                </div>
+              ))}
+            </div>
+            {copiedField === 'unavailable' && <p role="status" className="mt-3 text-xs text-muted">Clipboard access is unavailable in this browser.</p>}
           </div>
         </div>
       </section>
