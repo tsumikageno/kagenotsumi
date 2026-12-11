@@ -35,7 +35,7 @@ export default function IgnGenerator() {
 
   return (
     <div className="overflow-x-clip">
-      <main className="mx-auto max-w-[1240px] px-4 pb-16 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         {/* Hero */}
         <section className="grid gap-8 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div>
@@ -63,7 +63,7 @@ export default function IgnGenerator() {
           </div>
 
           {/* Generator card - hero */}
-          <div className="h-fit rounded-[18px] border border-line bg-surface p-4 sm:p-5">
+          <div className="h-fit rounded-none border border-line bg-surface p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <p className="text-[11px] font-extrabold tracking-[0.22em]">YOUR BASE</p>
               <span className="text-[11px] text-muted">Optional</span>
@@ -78,7 +78,7 @@ export default function IgnGenerator() {
                 }}
                 placeholder="Selena, Kage, Shadow…"
                 maxLength={16}
-                className="w-full rounded-xl border border-line bg-black px-4 py-3.5 text-[16px] font-bold text-white placeholder:text-[#666] [overflow-wrap:anywhere]"
+                className="w-full rounded-none border border-line bg-black px-4 py-3.5 text-[16px] font-bold text-white placeholder:text-[#666] [overflow-wrap:anywhere]"
               />
             </label>
             <p className="mt-2 text-[12px] leading-relaxed text-muted">
@@ -115,7 +115,7 @@ export default function IgnGenerator() {
                   key={r.id}
                   onClick={() => handleRole(r.id)}
                   aria-pressed={active}
-                  className={`group rounded-2xl border p-3 text-left transition sm:p-3.5 ${
+                  className={`group rounded-none border p-3 text-left transition sm:p-3.5 ${
                     active ? 'border-pink bg-pink text-black' : 'border-line bg-surface hover:border-white/30'
                   }`}
                 >
