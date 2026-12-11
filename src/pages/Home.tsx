@@ -133,7 +133,7 @@ export default function Home() {
             Practical where it needs to be, narrative where it counts.
           </p>
 
-          <div className="mt-8 grid gap-px bg-line sm:grid-cols-3">
+          <div className="mt-8 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
             <a
               href="https://kagedeck.vercel.app/"
               target="_blank"
@@ -152,6 +152,23 @@ export default function Home() {
                 OPEN →
               </div>
             </a>
+
+            <Link
+              to="/ign"
+              className="group bg-surface p-8 transition hover:bg-black"
+            >
+              <div className="text-[10px] tracking-widest text-faint">LIVE · GAMING</div>
+              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">
+                IGN Generator
+              </div>
+              <p className="mt-3 text-sm text-muted leading-relaxed">
+                Pick a role, add your word, get eight names built for how you play.
+                Share it with the squad.
+              </p>
+              <div className="mt-4 text-xs font-bold tracking-wide text-white">
+                ROLL NAMES →
+              </div>
+            </Link>
 
             <Link
               to="/hub"
