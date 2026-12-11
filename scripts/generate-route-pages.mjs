@@ -100,7 +100,7 @@ for (const [pathname, page] of Object.entries(pages)) {
   html = setCanonical(html, canonicalUrl)
   html = html.replace(
     /<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i,
-    '<script type="application/ld+json">\n      ' + createStructuredData(pathname, page, canonicalUrl) + '\n    </script>',
+    '<script type="application/ld+json" id="kage-route-structured-data">\n      ' + createStructuredData(pathname, page, canonicalUrl) + '\n    </script>',
   )
 
   const destination = pathname === '/'
