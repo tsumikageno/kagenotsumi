@@ -30,6 +30,11 @@ const socials = [
   { label: 'Telegram', href: 'https://t.me/kagenotsumi', icon: Send },
 ]
 
+const emailSubject = 'Kage no Tsumi — Order / Inquiry'
+const emailBody = "Hello Kage no Tsumi,\n\nI'm reaching out about: (Order / General Inquiry)\n\nMessage:\n\n\nThank you."
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=tsumikageno%40gmail.com&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`
+const mailtoUrl = `mailto:tsumikageno@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`
+
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-[#050505]">
@@ -67,7 +72,9 @@ export default function Footer() {
 
         <div className="mt-7 flex flex-col items-center text-center">
           <a
-            href="mailto:tsumikageno@gmail.com?subject=Kage%20no%20Tsumi%20%E2%80%94%20Order%20%2F%20Inquiry&body=Hello%20Kage%20no%20Tsumi%2C%0A%0AI%27m%20reaching%20out%20about%3A%20(Order%20%2F%20General%20Inquiry)%0A%0AMessage%3A%0A%0A%0AThank%20you."
+            href={gmailComposeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 border border-pink/40 bg-pink/5 px-5 py-3 text-[10px] font-semibold tracking-[0.18em] text-pink transition hover:border-pink hover:bg-pink/10"
           >
             <Mail size={14} aria-hidden="true" />
@@ -75,7 +82,10 @@ export default function Footer() {
             <ArrowUpRight size={11} aria-hidden="true" />
           </a>
           <p className="mt-3 text-[10px] text-muted">
-            Orders and inquiries: <a href="mailto:tsumikageno@gmail.com" className="transition hover:text-pink">tsumikageno@gmail.com</a>
+            Orders and inquiries: <a href={mailtoUrl} className="transition hover:text-pink">tsumikageno@gmail.com</a>
+          </p>
+          <p className="mt-2 text-[9px] text-faint">
+            Opens a pre-filled Gmail message. <a href={mailtoUrl} className="underline underline-offset-2 transition hover:text-pink">Use your email app instead</a>.
           </p>
         </div>
 
