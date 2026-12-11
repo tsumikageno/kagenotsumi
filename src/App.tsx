@@ -44,7 +44,8 @@ function RouteMetadata() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const page = pageMetadata[pathname]
+    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
+    const page = pageMetadata[normalizedPath]
     const isNotFound = !page
     const title = page?.title ?? 'Page Not Found — Kage no Tsumi'
     const description = page?.description ?? 'This page is outside the map. Return to the Kage no Tsumi hub and find your way.'
@@ -68,7 +69,7 @@ function RouteMetadata() {
     setMeta('meta[name="robots"]', 'content', page?.noindex || isNotFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
     setMeta('meta[property="og:title"]', 'content', title)
     setMeta('meta[property="og:description"]', 'content', description)
-    setMeta('meta[property="og:url"]', 'content', `${siteUrl}${pathname}`)
+    setMeta('meta[property="og:url"]', 'content', `${siteUrl}${normalizedPath}`)
     setMeta('meta[name="twitter:title"]', 'content', title)
     setMeta('meta[name="twitter:description"]', 'content', description)
 
@@ -81,7 +82,7 @@ function RouteMetadata() {
         canonical.rel = 'canonical'
         document.head.appendChild(canonical)
       }
-      canonical.href = `${siteUrl}${pathname === '/' ? '/' : pathname}`
+      canonical.href = `${siteUrl}${normalizedPath}`
     }
   }, [pathname])
 
