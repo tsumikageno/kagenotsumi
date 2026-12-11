@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
+import pageMetadataConfig from './seo-pages.json'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -11,67 +12,52 @@ import Merch from './pages/Merch'
 import NotFound from './pages/NotFound'
 
 const siteUrl = 'https://kagenotsumi.vercel.app'
-
-const pageMetadata: Record<string, { title: string; description: string; noindex?: boolean }> = {
-  '/': {
-    title: 'Kage no Tsumi — NO CAP. JUST CARRY.',
-    description: 'The official Kage no Tsumi hub. Explore gaming tools, the IGN generator, and a story world built under one name.',
-  },
-  '/about': {
-    title: 'About Kage no Tsumi — The Player Behind the Name',
-    description: 'Meet Kage no Tsumi, explore the player profile, and find official social links and projects.',
-  },
-  '/ign': {
-    title: 'IGN Generator — Kage no Tsumi',
-    description: 'Create gaming names with the Kage no Tsumi IGN Generator. Choose a role, add a word, and roll names for your next game identity.',
-  },
-  '/hub': {
-    title: 'Story Hub — The Shadow Left Behind',
-    description: 'Read the Kage no Tsumi chronicle: The First Sin, The Boy Who Left the Shadows, and 147 Marks.',
-  },
-  '/merch': {
-    title: 'Merch — Kage no Tsumi | NO CAP. JUST CARRY.',
-    description: 'Explore the first Kage no Tsumi merchandise concept: a minimal black tee with a quiet chest mark and a bold back statement. Official drop coming soon.',
-  },
-  '/write': {
-    title: 'Write a Community Story — Kage no Tsumi',
-    description: 'Contribute a community side story to the Kage no Tsumi Story Hub.',
-    noindex: true,
-  },
-}
+const pageMetadata: Record<string, { title: string; description: string; schemaType: string; noindex?: boolean }> = pageMetadataConfig
+const socialImage = `${siteUrl}/banner.jpg`
+const socialProfiles = [
+  'https://www.instagram.com/kagenotsumi666/',
+  'https://www.threads.com/@kagenotsumi666',
+  'https://x.com/kagenotsumi',
+]
 
 function RouteMetadata() {
   const { pathname } = useLocation()
 
   useEffect(() => {
     const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
-    const page = pageMetadata[normalizedPath]
+    const page = pageMetadata[normalizedPath as keyof typeof pageMetadata]
     const isNotFound = !page
     const title = page?.title ?? 'Page Not Found — Kage no Tsumi'
     const description = page?.description ?? 'This page is outside the map. Return to the Kage no Tsumi hub and find your way.'
+    const canonicalUrl = `${siteUrl}${normalizedPath}`
 
     document.title = title
 
-    const setMeta = (selector: string, attribute: string, value: string) => {
-      let element = document.head.querySelector<HTMLMetaElement>(selector)
+    const setMeta = (attribute: 'name' | 'property', key: string, value: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
       if (!element) {
         element = document.createElement('meta')
-        const isProperty = selector.includes('[property=')
-        const key = isProperty ? 'property' : 'name'
-        const content = selector.slice(selector.indexOf('="') + 2, -2)
-        element.setAttribute(key, content)
+        element.setAttribute(attribute, key)
         document.head.appendChild(element)
       }
-      element.setAttribute(attribute, value)
+      element.content = value
     }
 
-    setMeta('meta[name="description"]', 'content', description)
-    setMeta('meta[name="robots"]', 'content', page?.noindex || isNotFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
-    setMeta('meta[property="og:title"]', 'content', title)
-    setMeta('meta[property="og:description"]', 'content', description)
-    setMeta('meta[property="og:url"]', 'content', `${siteUrl}${normalizedPath}`)
-    setMeta('meta[name="twitter:title"]', 'content', title)
-    setMeta('meta[name="twitter:description"]', 'content', description)
+    setMeta('name', 'description', description)
+    setMeta('name', 'robots', page?.noindex || isNotFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
+    setMeta('property', 'og:type', 'website')
+    setMeta('property', 'og:site_name', 'Kage no Tsumi')
+    setMeta('property', 'og:title', title)
+    setMeta('property', 'og:description', description)
+    setMeta('property', 'og:url', canonicalUrl)
+    setMeta('property', 'og:image', socialImage)
+    setMeta('property', 'og:image:alt', 'Kage no Tsumi — NO CAP. JUST CARRY.')
+    setMeta('name', 'twitter:card', 'summary_large_image')
+    setMeta('name', 'twitter:site', '@kagenotsumi')
+    setMeta('name', 'twitter:title', title)
+    setMeta('name', 'twitter:description', description)
+    setMeta('name', 'twitter:image', socialImage)
+    setMeta('name', 'twitter:image:alt', 'Kage no Tsumi — NO CAP. JUST CARRY.')
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (isNotFound) {
@@ -82,8 +68,61 @@ function RouteMetadata() {
         canonical.rel = 'canonical'
         document.head.appendChild(canonical)
       }
-      canonical.href = `${siteUrl}${normalizedPath}`
+      canonical.href = canonicalUrl
     }
+
+    const structuredDataId = 'kage-route-structured-data'
+    let structuredData = document.head.querySelector<HTMLScriptElement>(`script#${structuredDataId}`)
+    if (isNotFound) {
+      structuredData?.remove()
+      return
+    }
+
+    const pageName = page.title
+    const graph: Record<string, unknown>[] = [
+      {
+        '@type': 'Organization',
+        '@id': `${siteUrl}/#organization`,
+        name: 'Kage no Tsumi',
+        url: `${siteUrl}/`,
+        sameAs: socialProfiles,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        name: 'Kage no Tsumi',
+        url: `${siteUrl}/`,
+        description: 'The official hub for Kage no Tsumi: gaming tools, practical apps, and a story world.',
+        publisher: { '@id': `${siteUrl}/#organization` },
+      },
+      {
+        '@type': page.schemaType,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: pageName,
+        description,
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        publisher: { '@id': `${siteUrl}/#organization` },
+      },
+    ]
+
+    if (normalizedPath !== '/') {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: pageName, item: canonicalUrl },
+        ],
+      })
+    }
+
+    if (!structuredData) {
+      structuredData = document.createElement('script')
+      structuredData.id = structuredDataId
+      structuredData.type = 'application/ld+json'
+      document.head.appendChild(structuredData)
+    }
+    structuredData.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   }, [pathname])
 
   return null
