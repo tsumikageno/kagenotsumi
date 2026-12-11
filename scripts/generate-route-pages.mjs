@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputDirectory = path.join(projectRoot, 'dist')
 const siteUrl = 'https://kagenotsumi.vercel.app'
-const socialImage = `${siteUrl}/banner.jpg`
+const socialImage = siteUrl + '/banner.jpg'
 const socialProfiles = [
   'https://www.instagram.com/kagenotsumi666/',
   'https://www.threads.com/@kagenotsumi666',
@@ -25,47 +25,43 @@ function escapeHtml(value) {
     .replaceAll('>', '&gt;')
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}
-
 function setMeta(html, attribute, key, value) {
-  const pattern = new RegExp(`<meta\\s+[^>]*${attribute}=["']${escapeRegExp(key)}["'][^>]*>`, 'i')
-  const tag = `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\\n  </head>`)
+  const pattern = new RegExp('<meta\\s+[^>]*' + attribute + '=["\\']' + key + '["\\'][^>]*>', 'i')
+  const tag = '<meta ' + attribute + '="' + key + '" content="' + escapeHtml(value) + '" />'
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', '    ' + tag + '\n  </head>')
 }
 
 function setCanonical(html, url) {
-  const pattern = /<link\\s+[^>]*rel=["']canonical["'][^>]*>/i
-  const tag = `<link rel="canonical" href="${escapeHtml(url)}" />`
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\\n  </head>`)
+  const pattern = /<link\s+[^>]*rel=["']canonical["'][^>]*>/i
+  const tag = '<link rel="canonical" href="' + escapeHtml(url) + '" />'
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', '    ' + tag + '\n  </head>')
 }
 
 function createStructuredData(pathname, page, canonicalUrl) {
   const graph = [
     {
       '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
+      '@id': siteUrl + '/#organization',
       name: 'Kage no Tsumi',
-      url: `${siteUrl}/`,
+      url: siteUrl + '/',
       sameAs: socialProfiles,
     },
     {
       '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
+      '@id': siteUrl + '/#website',
       name: 'Kage no Tsumi',
-      url: `${siteUrl}/`,
+      url: siteUrl + '/',
       description: 'The official hub for Kage no Tsumi: gaming tools, practical apps, and a story world.',
-      publisher: { '@id': `${siteUrl}/#organization` },
+      publisher: { '@id': siteUrl + '/#organization' },
     },
     {
       '@type': page.schemaType,
-      '@id': `${canonicalUrl}#webpage`,
+      '@id': canonicalUrl + '#webpage',
       url: canonicalUrl,
       name: page.title,
       description: page.description,
-      isPartOf: { '@id': `${siteUrl}/#website` },
-      publisher: { '@id': `${siteUrl}/#organization` },
+      isPartOf: { '@id': siteUrl + '/#website' },
+      publisher: { '@id': siteUrl + '/#organization' },
     },
   ]
 
@@ -73,7 +69,7 @@ function createStructuredData(pathname, page, canonicalUrl) {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
         { '@type': 'ListItem', position: 2, name: page.title, item: canonicalUrl },
       ],
     })
@@ -83,9 +79,9 @@ function createStructuredData(pathname, page, canonicalUrl) {
 }
 
 for (const [pathname, page] of Object.entries(pages)) {
-  const canonicalUrl = pathname === '/' ? `${siteUrl}/` : `${siteUrl}${pathname}`
+  const canonicalUrl = pathname === '/' ? siteUrl + '/' : siteUrl + pathname
   let html = template
-  html = html.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeHtml(page.title)}</title>`)
+  html = html.replace(/<title>[^<]*<\/title>/i, '<title>' + escapeHtml(page.title) + '</title>')
   html = setMeta(html, 'name', 'description', page.description)
   html = setMeta(html, 'name', 'robots', page.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
   html = setMeta(html, 'property', 'og:type', 'website')
@@ -103,8 +99,8 @@ for (const [pathname, page] of Object.entries(pages)) {
   html = setMeta(html, 'name', 'twitter:image:alt', 'Kage no Tsumi — NO CAP. JUST CARRY.')
   html = setCanonical(html, canonicalUrl)
   html = html.replace(
-    /<script\\s+type=["']application\\/ld\\+json["'][^>]*>[\\s\\S]*?<\\/script>/i,
-    `<script type="application/ld+json">\\n      ${createStructuredData(pathname, page, canonicalUrl)}\\n    </script>`,
+    /<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i,
+    '<script type="application/ld+json">\n      ' + createStructuredData(pathname, page, canonicalUrl) + '\n    </script>',
   )
 
   const destination = pathname === '/'
@@ -113,5 +109,5 @@ for (const [pathname, page] of Object.entries(pages)) {
 
   await mkdir(path.dirname(destination), { recursive: true })
   await writeFile(destination, html, 'utf8')
-  console.log(`Generated route metadata: ${pathname}`)
+  console.log('Generated route metadata: ' + pathname)
 }
