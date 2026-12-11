@@ -50,13 +50,13 @@ export default function IgnGenerator() {
               eight names made for how you actually play. No generic random list.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <span className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
+              <span className="rounded-none border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
                 8 NAMES PER ROLL
               </span>
-              <span className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
+              <span className="rounded-none border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
                 ROLE-BASED
               </span>
-              <span className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
+              <span className="rounded-none border border-line bg-surface px-3 py-1.5 text-[11px] font-bold tracking-wider">
                 1-CLICK COPY
               </span>
             </div>
@@ -120,7 +120,7 @@ export default function IgnGenerator() {
                   }`}
                 >
                   <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-full ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-none ${
                       active ? 'bg-black text-pink' : 'bg-black/60 text-pink'
                     }`}
                   >
@@ -166,7 +166,7 @@ export default function IgnGenerator() {
                 >
                   <span className="flex items-center justify-between">
                     <span className="text-[15px] font-extrabold">{s.name}</span>
-                    {active && <span className="h-2 w-2 rounded-full bg-pink" />}
+                    {active && <span className="h-2 w-2 rounded-none bg-pink" />}
                   </span>
                   <span className="mt-2 block text-[13px] text-muted [overflow-wrap:anywhere]">{s.hint}</span>
                 </button>
@@ -184,7 +184,7 @@ export default function IgnGenerator() {
             </div>
             <button
               onClick={generate}
-              className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[12px] font-bold tracking-wider transition hover:bg-surface-2"
+              className="flex items-center gap-2 rounded-none border border-line bg-surface px-4 py-2.5 text-[12px] font-bold tracking-wider transition hover:bg-surface-2"
             >
               <RefreshCw size={14} /> NEW ROLL
             </button>
@@ -207,7 +207,7 @@ export default function IgnGenerator() {
                 </div>
                 <button
                   onClick={() => copyText(n, () => setCopied(n))}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[12px] font-bold transition ${
+                  className={`flex shrink-0 items-center gap-1.5 rounded-none px-3.5 py-2 text-[12px] font-bold transition ${
                     copied === n ? 'bg-pink text-black' : 'bg-white text-black hover:bg-pink'
                   }`}
                 >
