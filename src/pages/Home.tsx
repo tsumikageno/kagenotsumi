@@ -19,13 +19,13 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-7 sm:py-24">
-          <div className="flex flex-col items-start gap-10 md:flex-row md:items-end md:gap-12">
-            <div className="shrink-0">
-              <div className="relative border border-line bg-black shadow-[0_0_70px_rgba(242,198,212,0.18),0_0_120px_rgba(255,255,255,0.10)]">
+          <div className="flex flex-col items-center gap-8 md:flex-row md:items-end md:gap-12">
+            <div className="w-full shrink-0 md:w-auto">
+              <div className="relative mx-auto w-fit max-w-full border border-line bg-black shadow-[0_0_70px_rgba(242,198,212,0.18),0_0_120px_rgba(255,255,255,0.10)]">
                 <img
                   src="/profile.jpg"
                   alt="Official portrait of Kage no Tsumi"
-                  className="block h-auto w-full max-w-[280px] object-contain sm:max-w-[320px]"
+                  className="block h-auto max-h-[420px] w-full max-w-[220px] object-contain sm:max-w-[280px] md:max-w-[320px]"
                 />
                 <div className="absolute bottom-0 left-0 right-0 border-t border-line bg-black/80 px-4 py-2 text-center">
                   <p className="text-[10px] tracking-wider text-pink">
@@ -35,7 +35,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="max-w-xl">
+            <div className="max-w-xl text-center md:text-left">
               <p className="text-[11px] font-semibold tracking-wider text-pink">
                 KAGE NO TSUMI · IGN · 影
               </p>
@@ -54,18 +54,18 @@ export default function Home() {
                 the shadow left behind after every sin. Read it below.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
                 <a
                   href="https://kagedeck.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white px-6 py-3 text-xs font-bold tracking-wide text-black transition hover:bg-pink"
+                  className="bg-white px-6 py-3 text-center text-xs font-bold tracking-wide text-black transition hover:bg-pink"
                 >
                   OPEN KAGE DECK
                 </a>
                 <Link
                   to="/hub"
-                  className="border border-white/30 px-6 py-3 text-xs font-bold tracking-wide text-white transition hover:border-white"
+                  className="border border-white/30 px-6 py-3 text-center text-xs font-bold tracking-wide text-white transition hover:border-white"
                 >
                   ENTER THE STORY
                 </Link>
@@ -85,7 +85,7 @@ export default function Home() {
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
             The main paths into Kage no Tsumi — the person, the tools, and the story.
           </p>
-          <div className="mt-7 grid gap-px bg-line sm:grid-cols-3">
+          <div className="mt-7 grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4">
             <Link to="/about" className="group bg-surface p-6 transition hover:bg-black">
               <p className="text-[10px] tracking-widest text-faint">01 · PROFILE</p>
               <h3 className="mt-2 font-display text-2xl transition group-hover:text-pink">About Kage no Tsumi</h3>
@@ -103,6 +103,12 @@ export default function Home() {
               <h3 className="mt-2 font-display text-2xl transition group-hover:text-pink">IGN Generator</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">Build a gaming name around your role, style, and chosen word.</p>
               <span className="mt-5 inline-block text-xs font-bold tracking-wide text-white">CREATE A NAME →</span>
+            </Link>
+            <Link to="/merch" className="group bg-surface p-6 transition hover:bg-black">
+              <p className="text-[10px] tracking-widest text-faint">04 · DROP 001</p>
+              <h3 className="mt-2 font-display text-2xl transition group-hover:text-pink">The Merch Room</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Explore the first Kage no Tsumi streetwear concept. Available soon.</p>
+              <span className="mt-5 inline-block text-xs font-bold tracking-wide text-white">VIEW THE DROP →</span>
             </Link>
           </div>
         </div>
