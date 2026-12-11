@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -12,14 +12,16 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kagenotsumi.vercel.app/" />
     <meta property="og:title" content="Kage no Tsumi — NO CAP. JUST CARRY." />
-    <meta property="og:description" content="The official Kage no Tsumi hub — gaming tools, practical apps, and a story world under one name." />
+    <meta property="og:description" content="The official Kage no Tsumi hub. Explore gaming tools, the IGN generator, and a story world built under one name." />
     <meta property="og:site_name" content="Kage no Tsumi" />
     <meta property="og:image" content="https://kagenotsumi.vercel.app/banner.jpg" />
-    <meta property="og:image:alt" content="Kage no Tsumi official visual identity" />
+    <meta property="og:image:alt" content="Kage no Tsumi — NO CAP. JUST CARRY." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kagenotsumi" />
     <meta name="twitter:title" content="Kage no Tsumi — NO CAP. JUST CARRY." />
-    <meta name="twitter:description" content="Quiet support. Loud results. Explore the official Kage no Tsumi hub." />
+    <meta name="twitter:description" content="The official Kage no Tsumi hub. Explore gaming tools, the IGN generator, and a story world built under one name." />
     <meta name="twitter:image" content="https://kagenotsumi.vercel.app/banner.jpg" />
+    <meta name="twitter:image:alt" content="Kage no Tsumi — NO CAP. JUST CARRY." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>影</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,19 +29,27 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Kage no Tsumi",
-        "url": "https://kagenotsumi.vercel.app/",
-        "description": "The official hub for Kage no Tsumi: gaming tools, practical apps, and a story world.",
-        "publisher": {
-          "@type": "Person",
-          "name": "Kage no Tsumi",
-          "sameAs": [
-            "https://www.instagram.com/kagenotsumi666/",
-            "https://www.threads.com/@kagenotsumi666",
-            "https://x.com/kagenotsumi"
-          ]
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://kagenotsumi.vercel.app/#organization",
+            "name": "Kage no Tsumi",
+            "url": "https://kagenotsumi.vercel.app/",
+            "sameAs": [
+              "https://www.instagram.com/kagenotsumi666/",
+              "https://www.threads.com/@kagenotsumi666",
+              "https://x.com/kagenotsumi"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kagenotsumi.vercel.app/#website",
+            "name": "Kage no Tsumi",
+            "url": "https://kagenotsumi.vercel.app/",
+            "description": "The official hub for Kage no Tsumi: gaming tools, practical apps, and a story world.",
+            "publisher": { "@id": "https://kagenotsumi.vercel.app/#organization" }
+          }
+        ]
       }
     </script>
   </head>
