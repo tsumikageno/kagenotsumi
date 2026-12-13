@@ -65,7 +65,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.16em] text-muted transition hover:text-pink"
             >
-              KAGE DECK <ArrowUpRight size={11} />
+              NOOK <ArrowUpRight size={11} />
             </a>
           </nav>
         </div>
