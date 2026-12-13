@@ -61,7 +61,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="bg-white px-6 py-3 text-center text-xs font-bold tracking-wide text-black transition hover:bg-pink"
                 >
-                  OPEN KAGE DECK
+                  OPEN NOOK
                 </a>
                 <Link
                   to="/hub"
@@ -178,7 +178,7 @@ export default function Home() {
               className="group bg-surface p-8 transition hover:bg-black"
             >
               <div className="text-[10px] tracking-widest text-faint">LIVE · UTILITY</div>
-              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">Kage Deck</div>
+              <div className="mt-2 font-display text-2xl group-hover:text-pink transition">Nook</div>
               <p className="mt-3 text-sm text-muted leading-relaxed">Session companion — music and loops that run while you play. Quiet support for the grind.</p>
               <div className="mt-4 text-xs font-bold tracking-wide text-white">OPEN →</div>
             </a>

@@ -39,7 +39,7 @@ export default function Header() {
             </NavLink>
           ))}
           <a href="https://kagedeck.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted transition hover:text-white">
-            Kage Deck <ArrowUpRight size={11} aria-hidden="true" />
+            Nook <ArrowUpRight size={11} aria-hidden="true" />
           </a>
           <Link to="/write" className="border border-white/30 px-4 py-2 font-bold tracking-wide text-white transition hover:border-white hover:bg-white hover:text-black">
             WRITE
@@ -84,7 +84,7 @@ export default function Header() {
               rel="noopener noreferrer"
               className="flex items-center justify-between border-b border-line py-3 text-xs font-semibold tracking-[0.16em] text-muted transition hover:text-white"
             >
-              KAGE DECK <ArrowUpRight size={13} aria-hidden="true" />
+              NOOK <ArrowUpRight size={13} aria-hidden="true" />
             </a>
             <Link
               to="/write"

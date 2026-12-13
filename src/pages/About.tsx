@@ -24,11 +24,11 @@ const projects = [
   {
     icon: Music2,
     number: '01 / LISTEN',
-    name: 'Kage Deck',
+    name: 'Nook',
     description: 'A session companion for music and loops that stay with you while you play.',
     to: 'https://kagedeck.vercel.app/',
     external: true,
-    action: 'Open Kage Deck',
+    action: 'Open Nook',
   },
   {
     icon: Sparkles,
