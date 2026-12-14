@@ -9,11 +9,17 @@ Built with **Vite + React + TypeScript + Tailwind CSS**.
 ## Features
 
 - Home page with character introduction and sin count
-- Story Hub with official chapters + reader-written chapters
-- Write new chapters (saved to localStorage)
+- Story Hub for official chapters and the Community Archives
+- Community Archives with separate views for all entries, side stories, and notes
+- Write and edit community stories or personal notes using Markdown
+- Live Markdown preview with support for headings, emphasis, links, lists, blockquotes, code blocks, and tables
+- Safe Markdown rendering without injecting raw HTML
+- Community entries are saved in the current browser using localStorage
 - Persistent sin counter
 - Dark theme with soft pink accents
 - Fully client-side
+
+> **A note about Community Archives:** Stories and notes created through the writing page are stored locally in that browser. They are not automatically uploaded or shared with other visitors.
 
 ## Quick start
 
@@ -23,6 +29,12 @@ npm install
 
 # Start development server
 npm run dev
+
+# Run lint checks
+npm run lint
+
+# Run tests
+npm test
 
 # Build for production
 npm run build
@@ -35,12 +47,13 @@ npm run preview
 
 ```
 src/
-  components/     # Header, Footer
+  components/     # Shared UI and Markdown rendering
   pages/          # Home, Hub, Write
-  lib/            # storage helpers (localStorage)
+  lib/            # Storage helpers (localStorage)
   App.tsx
   main.tsx
   index.css
+scripts/          # Build-time route generation
 ```
 
 ## Deploy
@@ -66,8 +79,7 @@ The output is in the `dist/` folder.
 
 ## Roadmap ideas
 
-- [ ] Shared backend for chapters (so all readers see the same stories)
-- [ ] Open Graph image / social cards
+- [ ] Shared backend for community chapters and notes
 - [ ] More official chapters
 - [ ] Character portrait / gallery
 - [ ] Japanese language support
