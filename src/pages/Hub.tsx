@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { Check, Copy } from 'lucide-react'
 import { deleteChapter, getChapters, updateChapter, type Chapter } from '../lib/storage'
 import MarkdownContent from '../components/MarkdownContent'
 
@@ -13,6 +14,7 @@ export default function Hub() {
   const [editKind, setEditKind] = useState<'story' | 'note'>('story')
   const [archiveFilter, setArchiveFilter] = useState<'all' | 'story' | 'note'>('all')
   const [archiveMessage, setArchiveMessage] = useState('')
+  const [copiedNoteId, setCopiedNoteId] = useState<string | null>(null)
 
   useEffect(() => {
     setChapters(getChapters())
@@ -64,6 +66,19 @@ export default function Hub() {
       setArchiveMessage('The page has been removed from this browser.')
     } catch {
       setArchiveMessage('Could not delete that page. Please try again.')
+    }
+  }
+
+  const handleCopyNote = async (chapter: Chapter) => {
+    try {
+      await navigator.clipboard.writeText(`# ${chapter.title}\n\n${chapter.body}`)
+      setCopiedNoteId(chapter.id)
+      setArchiveMessage('Note copied as Markdown.')
+      window.setTimeout(() => {
+        setCopiedNoteId((current) => current === chapter.id ? null : current)
+      }, 1600)
+    } catch {
+      setArchiveMessage('Could not copy this note. Check clipboard permissions and try again.')
     }
   }
 
@@ -187,7 +202,23 @@ export default function Hub() {
                   </form>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between gap-3"><p className="text-[9px] tracking-[0.2em] text-faint">COMMUNITY {chapter.kind === 'note' ? 'NOTE' : 'STORY'}</p><span className="border border-line px-2 py-1 text-[8px] tracking-[0.16em] text-pink">{chapter.kind === 'note' ? 'NOTE' : 'SIDE STORY'}</span></div>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-[9px] tracking-[0.2em] text-faint">COMMUNITY {chapter.kind === 'note' ? 'NOTE' : 'STORY'}</p>
+                      <div className="flex items-center gap-2">
+                        <span className="border border-line px-2 py-1 text-[8px] tracking-[0.16em] text-pink">{chapter.kind === 'note' ? 'NOTE' : 'SIDE STORY'}</span>
+                        {chapter.kind === 'note' && (
+                          <button
+                            type="button"
+                            onClick={() => void handleCopyNote(chapter)}
+                            aria-label={`Copy note: ${chapter.title}`}
+                            title={copiedNoteId === chapter.id ? 'Copied!' : 'Copy note as Markdown'}
+                            className="rounded border border-line p-1.5 text-muted transition hover:border-pink/50 hover:text-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink"
+                          >
+                            {copiedNoteId === chapter.id ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                          </button>
+                        )}
+                      </div>
+                    </div>
                     <h3 className="font-display mt-2 text-2xl font-light">{chapter.title}</h3>
                     <div className="mt-4"><MarkdownContent content={chapter.body} className="text-sm leading-7" /></div>
                     <p className="mt-5 text-[10px] tracking-wide text-faint">— {chapter.author || 'Anonymous'}</p>
