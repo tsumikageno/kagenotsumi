@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { deleteChapter, getChapters, updateChapter, type Chapter } from '../lib/storage'
+import MarkdownContent from '../components/MarkdownContent'
 
 export default function Hub() {
   const [chapters, setChapters] = useState<Chapter[]>([])
@@ -9,6 +10,8 @@ export default function Hub() {
   const [editTitle, setEditTitle] = useState('')
   const [editBody, setEditBody] = useState('')
   const [editAuthor, setEditAuthor] = useState('')
+  const [editKind, setEditKind] = useState<'story' | 'note'>('story')
+  const [archiveFilter, setArchiveFilter] = useState<'all' | 'story' | 'note'>('all')
   const [archiveMessage, setArchiveMessage] = useState('')
 
   useEffect(() => {
@@ -17,12 +20,14 @@ export default function Hub() {
 
   const officialChapters = chapters.filter((chapter) => chapter.isOfficial)
   const communityChapters = chapters.filter((chapter) => !chapter.isOfficial)
+  const visibleCommunityChapters = communityChapters.filter((chapter) => archiveFilter === 'all' || (chapter.kind || 'story') === archiveFilter)
 
   const beginEdit = (chapter: Chapter) => {
     setEditingId(chapter.id)
     setEditTitle(chapter.title)
     setEditBody(chapter.body)
     setEditAuthor(chapter.author || '')
+    setEditKind(chapter.kind || 'story')
     setDeleteId(null)
     setArchiveMessage('')
   }
@@ -42,7 +47,7 @@ export default function Hub() {
     }
 
     try {
-      updateChapter(id, editTitle, editBody, editAuthor)
+      updateChapter(id, editTitle, editBody, editAuthor, editKind)
       setChapters(getChapters())
       cancelEdit()
       setArchiveMessage('Your archive page has been updated.')
@@ -145,6 +150,13 @@ export default function Hub() {
         </p>
         {archiveMessage && <p className="mt-4 text-xs text-pink" role="status">{archiveMessage}</p>}
 
+        <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter community archive pages">
+          {(['all', 'story', 'note'] as const).map((filter) => (
+            <button key={filter} type="button" onClick={() => setArchiveFilter(filter)} aria-pressed={archiveFilter === filter} className={`border px-4 py-2 text-[9px] font-bold tracking-[0.16em] transition ${archiveFilter === filter ? 'border-pink bg-pink/10 text-pink' : 'border-line text-muted hover:border-white/30 hover:text-text'}`}>
+              {filter === 'all' ? 'ALL PAGES' : filter === 'story' ? 'SIDE STORIES' : 'NOTES'} {filter === 'all' ? `(${communityChapters.length})` : `(${communityChapters.filter((chapter) => (chapter.kind || 'story') === filter).length})`}
+            </button>
+          ))}
+        </div>
         {communityChapters.length === 0 ? (
           <div className="mt-6 border border-dashed border-line px-6 py-10 text-center">
             <p className="font-display text-2xl text-muted">The archive is quiet.</p>
@@ -157,10 +169,13 @@ export default function Hub() {
                 {editingId === chapter.id ? (
                   <form onSubmit={(event) => handleUpdate(event, chapter.id)} className="space-y-4">
                     <p className="text-[9px] tracking-[0.2em] text-pink">EDIT ARCHIVE PAGE</p>
+                    <label className="block text-[10px] tracking-wider text-muted" htmlFor={`edit-kind-${chapter.id}`}>PAGE TYPE</label>
+                    <select id={`edit-kind-${chapter.id}`} value={editKind} onChange={(event) => setEditKind(event.target.value as 'story' | 'note')} className="w-full border border-line bg-black px-3 py-2 text-sm text-text outline-none focus:border-pink/50"><option value="story">Side story</option><option value="note">Note</option></select>
                     <label className="block text-[10px] tracking-wider text-muted" htmlFor={`edit-title-${chapter.id}`}>PAGE TITLE</label>
                     <input id={`edit-title-${chapter.id}`} value={editTitle} onChange={(event) => setEditTitle(event.target.value)} className="w-full border border-line bg-black px-3 py-2 text-sm text-text outline-none focus:border-pink/50" />
                     <label className="block text-[10px] tracking-wider text-muted" htmlFor={`edit-body-${chapter.id}`}>YOUR WRITING</label>
-                    <textarea id={`edit-body-${chapter.id}`} value={editBody} onChange={(event) => setEditBody(event.target.value)} rows={8} className="w-full resize-y border border-line bg-black px-3 py-2 text-sm leading-6 text-text outline-none focus:border-pink/50" />
+                    <textarea id={`edit-body-${chapter.id}`} value={editBody} onChange={(event) => setEditBody(event.target.value)} rows={8} className="w-full resize-y border border-line bg-black px-3 py-2 font-mono text-sm leading-6 text-text outline-none focus:border-pink/50" />
+                    <div className="border border-line bg-black/50 p-4"><p className="mb-3 text-[9px] tracking-[0.18em] text-pink">MARKDOWN PREVIEW</p><MarkdownContent content={editBody} /></div>
                     <label className="block text-[10px] tracking-wider text-muted" htmlFor={`edit-author-${chapter.id}`}>AUTHOR</label>
                     <input id={`edit-author-${chapter.id}`} value={editAuthor} onChange={(event) => setEditAuthor(event.target.value)} className="w-full border border-line bg-black px-3 py-2 text-sm text-text outline-none focus:border-pink/50" />
                     <div className="flex flex-wrap gap-3 pt-2">
@@ -170,9 +185,9 @@ export default function Hub() {
                   </form>
                 ) : (
                   <>
-                    <p className="text-[9px] tracking-[0.2em] text-faint">COMMUNITY SUBMISSION</p>
+                    <div className="flex items-center justify-between gap-3"><p className="text-[9px] tracking-[0.2em] text-faint">COMMUNITY {chapter.kind === 'note' ? 'NOTE' : 'STORY'}</p><span className="border border-line px-2 py-1 text-[8px] tracking-[0.16em] text-pink">{chapter.kind === 'note' ? 'NOTE' : 'SIDE STORY'}</span></div>
                     <h3 className="font-display mt-2 text-2xl font-light">{chapter.title}</h3>
-                    <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-muted">{chapter.body}</p>
+                    <div className="mt-4"><MarkdownContent content={chapter.body} className="text-sm leading-7" /></div>
                     <p className="mt-5 text-[10px] tracking-wide text-faint">— {chapter.author || 'Anonymous'}</p>
                     {deleteId === chapter.id ? (
                       <div className="mt-5 border-t border-line pt-4">
