@@ -6,6 +6,7 @@ export type Chapter = {
   title: string
   body: string
   author?: string
+  kind?: 'story' | 'note'
   createdAt: string
   isOfficial?: boolean
 }
@@ -96,12 +97,13 @@ export function getChapters(): Chapter[] {
   }
 }
 
-export function saveChapter(title: string, body: string, author?: string): Chapter {
+export function saveChapter(title: string, body: string, author?: string, kind: 'story' | 'note' = 'story'): Chapter {
   const chapter: Chapter = {
     id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     title: title.trim(),
     body: body.trim(),
     author: author?.trim() || 'Anonymous',
+    kind,
     createdAt: new Date().toISOString(),
     isOfficial: false,
   }
@@ -113,7 +115,7 @@ export function saveChapter(title: string, body: string, author?: string): Chapt
   return chapter
 }
 
-export function updateChapter(id: string, title: string, body: string, author?: string): Chapter {
+export function updateChapter(id: string, title: string, body: string, author?: string, kind: 'story' | 'note' = 'story'): Chapter {
   const raw = localStorage.getItem(CHAPTERS_KEY)
   const existing: Chapter[] = raw ? JSON.parse(raw) : []
   const index = existing.findIndex((chapter) => chapter.id === id)
@@ -127,6 +129,7 @@ export function updateChapter(id: string, title: string, body: string, author?: 
     title: title.trim(),
     body: body.trim(),
     author: author?.trim() || 'Anonymous',
+    kind,
   }
 
   existing[index] = updated
