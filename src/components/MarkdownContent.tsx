@@ -8,7 +8,7 @@ type InlineToken = {
 
 function tokenizeInline(source: string): InlineToken[] {
   const tokens: InlineToken[] = []
-  const pattern = /(`([^`]+)`)|(**|__)(.+?)\3|(~{2})(.+?)\5|(\*|_)([^*_\n]+?)\7|(\[[^\]]+\]\(([^\s)]+)(?:\s+["'][^"']*["'])?\))/g
+  const pattern = /(\x60([^\x60]+)\x60)|(\*\*|__)(.+?)\3|(~{2})(.+?)\5|(\*|_)([^*_\n]+?)\7|(\[[^\]]+\]\(([^\s)]+)(?:\s+["'][^"']*["'])?\))/g
   let lastIndex = 0
   let match: RegExpExecArray | null
 
