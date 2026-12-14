@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 type InlineToken = {
   type: 'text' | 'code' | 'strong' | 'em' | 'strike' | 'link'
@@ -8,7 +8,7 @@ type InlineToken = {
 
 function tokenizeInline(source: string): InlineToken[] {
   const tokens: InlineToken[] = []
-  const pattern = /(`([^`]+)`)|(\*\*|__)(.+?)\3|(~{2})(.+?)\5|(\*|_)([^*_\n]+?)\7|(\[[^\]]+\]\(([^\s)]+)(?:\s+["'][^"']*["'])?\))/g
+  const pattern = /(`([^`]+)`)|(**|__)(.+?)\3|(~{2})(.+?)\5|(\*|_)([^*_\n]+?)\7|(\[[^\]]+\]\(([^\s)]+)(?:\s+["'][^"']*["'])?\))/g
   let lastIndex = 0
   let match: RegExpExecArray | null
 
@@ -56,6 +56,40 @@ function InlineMarkdown({ source }: { source: string }) {
   )
 }
 
+function CodeBlock({ code, language }: { code: string; language: string }) {
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopyStatus('copied')
+    } catch {
+      setCopyStatus('error')
+    }
+
+    window.setTimeout(() => setCopyStatus('idle'), 1800)
+  }
+
+  const buttonLabel = copyStatus === 'copied' ? 'Copied!' : copyStatus === 'error' ? 'Copy failed' : 'Copy'
+
+  return (
+    <div className="overflow-hidden rounded border border-line bg-black/70">
+      <div className="flex items-center justify-between gap-3 border-b border-line bg-white/[0.03] px-4 py-2">
+        <span className="font-mono text-xs uppercase tracking-wider text-muted">{language || 'Code'}</span>
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-label={`Copy ${language || 'code'} block`}
+          className="rounded px-2 py-1 text-xs font-medium text-muted transition hover:bg-white/10 hover:text-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink"
+        >
+          {buttonLabel}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-4 text-sm leading-6 text-pink/90"><code>{code}</code></pre>
+    </div>
+  )
+}
+
 function isTableDivider(line: string): boolean {
   return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line)
 }
@@ -73,7 +107,7 @@ function renderBlocks(source: string): ReactNode[] {
     const line = lines[index]
     if (!line.trim()) { index += 1; continue }
 
-    const fence = line.match(/^\s*(```+|~~~+)(.*)$/)
+    const fence = line.match(/^\s*(`{3,}|~{3,})(.*)$/)
     if (fence) {
       const marker = fence[1][0]
       const codeLines: string[] = []
@@ -83,7 +117,8 @@ function renderBlocks(source: string): ReactNode[] {
         index += 1
       }
       if (index < lines.length) index += 1
-      blocks.push(<pre key={`code-${blocks.length}`} className="overflow-x-auto rounded border border-line bg-black/70 p-4 text-sm leading-6 text-pink/90"><code>{codeLines.join('\n')}</code></pre>)
+      const language = fence[2].trim().split(/\s+/)[0] || ''
+      blocks.push(<CodeBlock key={`code-${blocks.length}`} code={codeLines.join('\n')} language={language} />)
       continue
     }
 
