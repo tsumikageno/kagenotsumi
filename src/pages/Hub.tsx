@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, Copy } from 'lucide-react'
-import { deleteChapter, getChapters, updateChapter, type Chapter } from '../lib/storage'
+import { deleteChapter, exportCommunityArchive, getChapters, importCommunityArchive, updateChapter, type Chapter } from '../lib/storage'
 import MarkdownContent from '../components/MarkdownContent'
 
 export default function Hub() {
@@ -79,6 +79,41 @@ export default function Hub() {
       }, 1600)
     } catch {
       setArchiveMessage('Could not copy this note. Check clipboard permissions and try again.')
+    }
+  }
+
+  const handleExportArchive = () => {
+    try {
+      const blob = new Blob([exportCommunityArchive()], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `kage-community-archive-${new Date().toISOString().slice(0, 10)}.json`
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 0)
+      setArchiveMessage('Community archive backup downloaded.')
+    } catch (error) {
+      setArchiveMessage(error instanceof Error ? `Could not export the archive: ${error.message}` : 'Could not export the archive.')
+    }
+  }
+
+  const handleImportArchive = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget
+    const file = input.files?.[0]
+    if (!file) return
+
+    try {
+      const importedCount = importCommunityArchive(await file.text())
+      setChapters(getChapters())
+      setArchiveMessage(importedCount === 1
+        ? 'Imported 1 community page. Existing pages were kept.'
+        : `Imported ${importedCount} community pages. Existing pages were kept; duplicate IDs were skipped.`)
+    } catch (error) {
+      setArchiveMessage(error instanceof Error ? `Could not import the archive: ${error.message}` : 'Could not import the archive.')
+    } finally {
+      input.value = ''
     }
   }
 
@@ -161,9 +196,20 @@ export default function Hub() {
         </div>
 
         <p className="mt-6 border-l border-pink/40 pl-4 text-xs leading-6 text-faint">
-          Local notebook: pages are saved only in this browser. You can edit or delete them here; they are not shared with other visitors.
+          Local notebook: pages are saved only in this browser and are not shared with other visitors. Browser storage is limited; a full quota can prevent saves or imports, so export a backup regularly.
         </p>
         {archiveMessage && <p className="mt-4 text-xs text-pink" role="status">{archiveMessage}</p>}
+
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={handleExportArchive} className="border border-white/30 px-4 py-2 text-[10px] font-bold tracking-[0.16em] text-text transition hover:border-pink hover:text-pink">
+            EXPORT BACKUP
+          </button>
+          <label className="cursor-pointer border border-white/30 px-4 py-2 text-[10px] font-bold tracking-[0.16em] text-text transition hover:border-pink hover:text-pink focus-within:outline focus-within:outline-2 focus-within:outline-pink">
+            IMPORT BACKUP
+            <input type="file" accept=".json,application/json" aria-label="Import community archive backup" onChange={(event) => void handleImportArchive(event)} className="sr-only" />
+          </label>
+          <span className="text-[10px] text-faint">Import merges pages; matching IDs are skipped.</span>
+        </div>
 
         <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter community archive pages">
           {(['all', 'story', 'note'] as const).map((filter) => (

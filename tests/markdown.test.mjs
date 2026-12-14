@@ -10,7 +10,7 @@ let markdown
 test.before(async () => {
   globalThis.window = { location: { origin: 'https://kagenotsumi.vercel.app' } }
   vite = await createServer({
-    server: { middlewareMode: true },
+    server: { middlewareMode: true, hmr: false },
     appType: 'custom',
   })
   markdown = await vite.ssrLoadModule('/src/components/MarkdownContent.tsx')
@@ -44,4 +44,23 @@ test('unsafe link schemes render as plain text', () => {
 
   assert.doesNotMatch(markup, /<a/)
   assert.match(markup, />Unsafe</)
+})
+
+test('tables render headers and matching row cells', () => {
+  const markup = renderToStaticMarkup(
+    React.createElement(markdown.default, { content: '| Name | Type |\n| --- | --- |\n| Ash | Note |' }),
+  )
+
+  assert.match(markup, /<table/)
+  assert.match(markup, /<th[^>]*><span>Name<\/span><\/th>/)
+  assert.match(markup, /<td[^>]*><span>Ash<\/span><\/td>/)
+})
+
+test('fenced code blocks render safely and accept an unclosed fence', () => {
+  const markup = renderToStaticMarkup(
+    React.createElement(markdown.default, { content: '```ts\nconst mark = 147\n' }),
+  )
+
+  assert.match(markup, /<code>const mark = 147\n<\/code>/)
+  assert.match(markup, /Copy ts block/)
 })

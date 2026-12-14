@@ -1,5 +1,7 @@
 const CHAPTERS_KEY = 'kage-chapters'
 const SIN_COUNT_KEY = 'kage-sin-count'
+const ARCHIVE_FORMAT = 'kage-no-tsumi-community-archive'
+const ARCHIVE_VERSION = 1
 
 export type Chapter = {
   id: string
@@ -9,6 +11,12 @@ export type Chapter = {
   kind?: 'story' | 'note'
   createdAt: string
   isOfficial?: boolean
+}
+
+type ArchiveBackup = {
+  format: typeof ARCHIVE_FORMAT
+  version: typeof ARCHIVE_VERSION
+  chapters: Chapter[]
 }
 
 const OFFICIAL_CHAPTERS: Chapter[] = [
@@ -87,6 +95,29 @@ Only the next choice.`,
   },
 ]
 
+function isChapter(value: unknown): value is Chapter {
+  if (typeof value !== 'object' || value === null) return false
+  const chapter = value as Record<string, unknown>
+  return typeof chapter.id === 'string'
+    && typeof chapter.title === 'string'
+    && typeof chapter.body === 'string'
+    && typeof chapter.createdAt === 'string'
+    && (chapter.author === undefined || typeof chapter.author === 'string')
+    && (chapter.kind === undefined || chapter.kind === 'story' || chapter.kind === 'note')
+    && (chapter.isOfficial === undefined || typeof chapter.isOfficial === 'boolean')
+}
+
+function readCommunityChapters(): Chapter[] {
+  const raw = localStorage.getItem(CHAPTERS_KEY)
+  if (!raw) return []
+
+  const stored: unknown = JSON.parse(raw)
+  if (!Array.isArray(stored) || !stored.every(isChapter)) {
+    throw new Error('The saved community archive is invalid.')
+  }
+  return stored.filter((chapter) => !chapter.isOfficial)
+}
+
 export function getChapters(): Chapter[] {
   try {
     const raw = localStorage.getItem(CHAPTERS_KEY)
@@ -95,6 +126,72 @@ export function getChapters(): Chapter[] {
   } catch {
     return OFFICIAL_CHAPTERS
   }
+}
+
+export function exportCommunityArchive(): string {
+  const backup: ArchiveBackup = {
+    format: ARCHIVE_FORMAT,
+    version: ARCHIVE_VERSION,
+    chapters: readCommunityChapters().map(({ id, title, body, author, kind, createdAt }) => ({
+      id,
+      title,
+      body,
+      ...(author === undefined ? {} : { author }),
+      ...(kind === undefined ? {} : { kind }),
+      createdAt,
+    })),
+  }
+  return JSON.stringify(backup, null, 2)
+}
+
+export function importCommunityArchive(json: string): number {
+  let backup: unknown
+  try {
+    backup = JSON.parse(json)
+  } catch {
+    throw new Error('The selected file is not valid JSON.')
+  }
+
+  if (typeof backup !== 'object' || backup === null) {
+    throw new Error('The selected file is not a community archive backup.')
+  }
+
+  const archive = backup as Record<string, unknown>
+  if (archive.format !== ARCHIVE_FORMAT || archive.version !== ARCHIVE_VERSION || !Array.isArray(archive.chapters)) {
+    throw new Error('The selected file is not a supported community archive backup.')
+  }
+  if (!archive.chapters.every(isChapter)) {
+    throw new Error('The backup contains an invalid community page.')
+  }
+  if (archive.chapters.some((chapter) => !chapter.id.trim() || !chapter.title.trim() || !chapter.body.trim() || !chapter.createdAt.trim())) {
+    throw new Error('Every backup page must have an ID, title, body, and creation date.')
+  }
+
+  const existing = readCommunityChapters()
+  const knownIds = new Set([
+    ...OFFICIAL_CHAPTERS.map((chapter) => chapter.id),
+    ...existing.map((chapter) => chapter.id),
+  ])
+  const imported: Chapter[] = []
+
+  for (const chapter of archive.chapters) {
+    if (knownIds.has(chapter.id)) continue
+    knownIds.add(chapter.id)
+    imported.push({
+      id: chapter.id,
+      title: chapter.title,
+      body: chapter.body,
+      ...(chapter.author === undefined ? {} : { author: chapter.author }),
+      kind: chapter.kind || 'story',
+      createdAt: chapter.createdAt,
+      isOfficial: false,
+    })
+  }
+
+  if (imported.length > 0) {
+    localStorage.setItem(CHAPTERS_KEY, JSON.stringify([...existing, ...imported]))
+  }
+  return imported.length
 }
 
 export function saveChapter(title: string, body: string, author?: string, kind: 'story' | 'note' = 'story'): Chapter {

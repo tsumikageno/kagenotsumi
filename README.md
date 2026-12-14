@@ -15,11 +15,13 @@ Built with **Vite + React + TypeScript + Tailwind CSS**.
 - Live Markdown preview with support for headings, emphasis, links, lists, blockquotes, code blocks, and tables
 - Safe Markdown rendering without injecting raw HTML
 - Community entries are saved in the current browser using localStorage
+- Export and import JSON backups of community entries; imports merge without replacing existing pages
 - Persistent sin counter
 - Dark theme with soft pink accents
 - Fully client-side
 
 > **A note about Community Archives:** Stories and notes created through the writing page are stored locally in that browser. They are not automatically uploaded or shared with other visitors.
+> Browser storage limits vary, and a full quota can prevent new saves or imports. Export a JSON backup from The Community Archives regularly; importing a backup merges pages and skips IDs already present.
 
 ## Quick start
 
