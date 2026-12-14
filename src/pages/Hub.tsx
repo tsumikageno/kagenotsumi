@@ -162,9 +162,11 @@ export default function Hub() {
             <p className="font-display text-2xl text-muted">The archive is quiet.</p>
             <p className="mt-2 text-xs text-faint">Your side story can be the first page here.</p>
           </div>
+        ) : visibleCommunityChapters.length === 0 ? (
+          <div className="mt-6 border border-dashed border-line px-6 py-8 text-center"><p className="text-sm text-muted">No {archiveFilter === 'note' ? 'notes' : 'side stories'} here yet.</p></div>
         ) : (
           <div className="mt-6 grid gap-3 md:grid-cols-2">
-            {communityChapters.map((chapter) => (
+            {visibleCommunityChapters.map((chapter) => (
               <article key={chapter.id} className="border border-line bg-surface p-6">
                 {editingId === chapter.id ? (
                   <form onSubmit={(event) => handleUpdate(event, chapter.id)} className="space-y-4">
