@@ -6,9 +6,9 @@ type InlineToken = {
   href?: string
 }
 
-function tokenizeInline(source: string): InlineToken[] {
+export function tokenizeInline(source: string): InlineToken[] {
   const tokens: InlineToken[] = []
-  const pattern = /(\x60([^\x60]+)\x60)|(\*\*|__)(.+?)\3|(~{2})(.+?)\5|(\*|_)([^*_\n]+?)\7|(\[[^\]]+\]\(([^\s)]+)(?:\s+["'][^"']*["'])?\))/g
+  const pattern = /(\x60([^\x60]+)\x60)|(\*\*|__)(.+?)\3|(~{2})(.+?)\5|(\*|_)([^*_\n]+?)\7|(\[([^\]]+)\]\(([^\s)]+)(?:\s+["'][^"']*["'])?\))/g
   let lastIndex = 0
   let match: RegExpExecArray | null
 
@@ -26,7 +26,7 @@ function tokenizeInline(source: string): InlineToken[] {
   return tokens
 }
 
-function safeHref(value: string): string | null {
+export function safeHref(value: string): string | null {
   try {
     const url = new URL(value, window.location.origin)
     return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? value : null
@@ -47,7 +47,7 @@ function InlineMarkdown({ source }: { source: string }) {
         if (token.type === 'link') {
           const href = safeHref(token.href || '')
           return href
-            ? <a key={key} href={href} target="_blank" rel="noreferrer" className="text-pink underline decoration-pink/40 underline-offset-4 transition hover:decoration-pink">{token.value.slice(1, token.value.indexOf(']'))}</a>
+            ? <a key={key} href={href} target="_blank" rel="noreferrer" className="text-pink underline decoration-pink/40 underline-offset-4 transition hover:decoration-pink"><InlineMarkdown source={token.value} /></a>
             : <span key={key}>{token.value}</span>
         }
         return <span key={key}>{token.value}</span>
