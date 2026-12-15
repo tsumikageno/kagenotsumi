@@ -1,7 +1,7 @@
-import { useMemo, useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import {
-  Check, Clipboard, Download, FileText, FolderOpen, HelpCircle, Redo2,
-  RotateCcw, Save, Sparkles, Trash2, Undo2, WandSparkles,
+  Clipboard, Download, FileText, FolderOpen, HelpCircle, Redo2,
+  Save, Sparkles, Trash2, Undo2, WandSparkles,
 } from 'lucide-react'
 
 type FormState = {
@@ -64,7 +64,7 @@ function buildPrompt(form: FormState) {
   return sections.join('\n')
 }
 
-function FieldLabel({ htmlFor, children, optional = false }: { htmlFor: string; children: React.ReactNode; optional?: boolean }) {
+function FieldLabel({ htmlFor, children, optional = false }: { htmlFor: string; children: ReactNode; optional?: boolean }) {
   return (
     <label htmlFor={htmlFor} className="mb-2 block text-[11px] font-semibold text-text">
       {children} {optional && <span className="font-normal text-faint">(optional)</span>}
@@ -86,7 +86,7 @@ export default function StructuredPromptBuilder() {
   const fileInput = useRef<HTMLInputElement>(null)
 
   const canGenerate = Boolean(form.request.trim())
-  const prompt = useMemo(() => generated, [generated])
+  const prompt = generated
 
   const update = (key: keyof FormState, value: string) => {
     setHistory((items) => [...items.slice(-39), form])
