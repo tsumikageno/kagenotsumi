@@ -10,6 +10,7 @@ const links = [
   { label: 'About', to: '/about' },
   { label: 'IGN Generator', to: '/ign' },
   { label: 'Library Converter', to: '/nook-library-converter' },
+  { label: 'Prompt Builder', to: '/prompt-builder' },
   { label: 'Story Hub', to: '/hub' },
   { label: 'Merch', to: '/merch' },
 ]

@@ -12,6 +12,7 @@ import IgnGenerator from './pages/IgnGenerator'
 import Merch from './pages/Merch'
 import NotFound from './pages/NotFound'
 import NookLibraryConverter from './pages/NookLibraryConverter'
+import StructuredPromptBuilder from './pages/StructuredPromptBuilder'
 
 const siteUrl = 'https://kagenotsumi.vercel.app'
 const pageMetadata: Record<string, { title: string; description: string; schemaType: string; noindex?: boolean }> = pageMetadataConfig
@@ -144,6 +145,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/ign" element={<IgnGenerator />} />
             <Route path="/nook-library-converter" element={<NookLibraryConverter />} />
+            <Route path="/prompt-builder" element={<StructuredPromptBuilder />} />
             <Route path="/hub" element={<Hub />} />
             <Route path="/merch" element={<Merch />} />
             <Route path="/write" element={<Write />} />
