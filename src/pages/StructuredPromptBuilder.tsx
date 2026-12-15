@@ -83,6 +83,7 @@ export default function StructuredPromptBuilder() {
   const [generated, setGenerated] = useState('')
   const [notice, setNotice] = useState('')
   const [showHelp, setShowHelp] = useState(false)
+  const [advancedOpen, setAdvancedOpen] = useState(true)
   const fileInput = useRef<HTMLInputElement>(null)
 
   const canGenerate = Boolean(form.request.trim())
@@ -233,11 +234,12 @@ export default function StructuredPromptBuilder() {
         </div>
 
         <div className="border border-line bg-black/40 p-4 sm:p-5">
-          <button type="button" onClick={() => setShowHelp((open) => !open)} aria-expanded={showHelp} className="flex w-full items-center justify-between text-left text-[11px] font-bold">
+          <button type="button" onClick={() => setAdvancedOpen((open) => !open)} aria-expanded={advancedOpen} className="flex w-full items-center justify-between text-left text-[11px] font-bold">
             <span>Advanced Prompt Configuration</span>
-            <span className="text-pink">{showHelp ? '−' : '+'}</span>
+            <span className="text-pink">{advancedOpen ? '−' : '+'}</span>
           </button>
           {showHelp && <p className="mt-2 text-[10px] leading-5 text-muted">Use these fields to connect this request to a larger project, define a smaller work item, or provide source material. They are optional.</p>}
+          {advancedOpen && <>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
               <FieldLabel htmlFor="prompt-parent" optional>Parent Task</FieldLabel>
@@ -267,6 +269,7 @@ export default function StructuredPromptBuilder() {
               <Count value={form.relevantData} max={5000} />
             </div>
           </div>
+          </>}
         </div>
 
         <div className="mt-5 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
