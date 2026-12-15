@@ -203,6 +203,7 @@ export default function NookLibraryConverter() {
   const json = JSON.stringify(result.backup, null, 2)
   const audioCount = result.backup.favoriteTracks.length
   const videoCount = result.backup.pinnedVideos.length
+  const canExport = !result.error && (result.entries.length > 0 || input.trim().startsWith('{'))
 
   const download = () => {
     const blob = new Blob([json], { type: 'application/json' })
@@ -298,7 +299,7 @@ export default function NookLibraryConverter() {
           </div>
           {(error || result.error) && <p role="status" className="mt-3 border-l border-amber-400/70 pl-3 text-xs leading-5 text-amber-200">{error || result.error}</p>}
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={download} disabled={!result.entries.length && !input.trim().startsWith('{')} className="inline-flex items-center gap-2 bg-pink px-5 py-3 text-[10px] font-extrabold tracking-[0.16em] text-black transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"><Download size={14} /> DOWNLOAD NOOK JSON</button>
+            <button type="button" onClick={download} disabled={!canExport} className="inline-flex items-center gap-2 bg-pink px-5 py-3 text-[10px] font-extrabold tracking-[0.16em] text-black transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"><Download size={14} /> DOWNLOAD NOOK JSON</button>
             <button type="button" onClick={copy} disabled={!result.entries.length && !input.trim().startsWith('{')} className="inline-flex items-center gap-2 border border-line px-4 py-3 text-[10px] font-bold tracking-[0.16em] transition hover:border-pink disabled:cursor-not-allowed disabled:opacity-40">{copied ? <Check size={14} /> : <Clipboard size={14} />}{copied ? 'COPIED' : 'COPY JSON'}</button>
           </div>
         </section>
