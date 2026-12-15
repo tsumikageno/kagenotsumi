@@ -45,8 +45,16 @@ const slug = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[
 function parseM3u(text: string): Entry[] {
   const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
   const entries: Entry[] = []
+  const isHlsMaster = lines.some((line) => line.startsWith('#EXT-X-STREAM-INF:'))
+  const isHlsMediaPlaylist = !isHlsMaster && lines.some((line) => line.startsWith('#EXT-X-TARGETDURATION:'))
+  if (isHlsMediaPlaylist) return []
   let pending: { title?: string; group?: string; logo?: string; kind?: 'audio' | 'video'; format?: string } = {}
   for (const line of lines) {
+    if (line.startsWith('#EXT-X-STREAM-INF:')) {
+      const resolution = line.match(/RESOLUTION=([^,]+)/i)?.[1]
+      pending = { title: resolution ? 'HLS Stream ' + resolution : 'HLS Stream', kind: 'video', format: 'HLS LIVE' }
+      continue
+    }
     if (line.startsWith('#EXTINF:')) {
       const comma = line.indexOf(',')
       const attrs = line.slice(0, comma < 0 ? undefined : comma)
@@ -193,8 +201,9 @@ export default function NookLibraryConverter() {
         return { entries: [] as Entry[], backup: makeBackup([]), error: 'This JSON is valid, but it is not a supported NOOK library-backup v2 file.' }
       }
       const entries = detected === 'm3u' ? parseM3u(input) : parseText(input)
+      const isSegmentPlaylist = detected === 'm3u' && input.includes('#EXT-X-TARGETDURATION:') && !input.includes('#EXT-X-STREAM-INF:')
       const unique = entries.filter((entry, index, all) => isUrl(entry.url) && all.findIndex((other) => other.url === entry.url) === index)
-      return { entries: unique, backup: makeBackup(unique), error: unique.length ? '' : 'No media links found. Paste URLs, title | URL pairs, Markdown links, or an M3U playlist.' }
+      return { entries: unique, backup: makeBackup(unique), error: unique.length ? '' : isSegmentPlaylist ? 'This is an HLS media-segment playlist. Paste the master playlist (with #EXT-X-STREAM-INF) or the direct .m3u8 URL instead; individual media segments are not library items.' : 'No media links found. Paste URLs, title | URL pairs, Markdown links, or an M3U playlist.' }
     } catch {
       return { entries: [] as Entry[], backup: makeBackup([]), error: 'Could not parse this input. Check the formatting and try again.' }
     }
