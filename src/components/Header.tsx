@@ -9,6 +9,7 @@ const links = [
   { label: 'Home', to: '/', end: true },
   { label: 'About', to: '/about' },
   { label: 'IGN Generator', to: '/ign' },
+  { label: 'Library Converter', to: '/nook-library-converter' },
   { label: 'Story Hub', to: '/hub' },
   { label: 'Merch', to: '/merch' },
 ]
