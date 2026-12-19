@@ -169,6 +169,21 @@ function makeBackup(entries: Entry[]): Backup {
   }
 }
 
+function makeM3u(entries: Entry[]): string {
+  const quote = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/\r?\n/g, ' ').trim()
+  const lines = ['#EXTM3U']
+  for (const entry of entries) {
+    const attributes = [
+      `tvg-name="${quote(entry.title)}"`,
+      entry.group ? `group-title="${quote(entry.group)}"` : '',
+      entry.logo ? `tvg-logo="${quote(entry.logo)}"` : '',
+      `media-type="${entry.kind}"`,
+    ].filter(Boolean).join(' ')
+    lines.push(`#EXTINF:-1 ${attributes},${quote(entry.title)}`, entry.url)
+  }
+  return lines.join('\n')
+}
+
 function isBackup(value: unknown): value is Backup {
   if (!value || typeof value !== 'object') return false
   const item = value as Record<string, unknown>
@@ -182,6 +197,7 @@ export default function NookLibraryConverter() {
   const [mode, setMode] = useState<'auto' | 'm3u' | 'text' | 'json'>('auto')
   const [fileName, setFileName] = useState('')
   const [copied, setCopied] = useState(false)
+  const [copiedM3u, setCopiedM3u] = useState(false)
   const [error, setError] = useState('')
 
   const result = useMemo(() => {
@@ -210,6 +226,7 @@ export default function NookLibraryConverter() {
   }, [input, mode])
 
   const json = JSON.stringify(result.backup, null, 2)
+  const m3u = makeM3u(result.entries)
   const audioCount = result.backup.favoriteTracks.length
   const videoCount = result.backup.pinnedVideos.length
   const canExport = !result.error && (result.entries.length > 0 || input.trim().startsWith('{'))
@@ -222,6 +239,26 @@ export default function NookLibraryConverter() {
     anchor.download = 'nook-library-backup.json'
     anchor.click()
     URL.revokeObjectURL(url)
+  }
+
+  const downloadM3u = () => {
+    const blob = new Blob([m3u], { type: 'audio/x-mpegurl;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = 'nook-library.m3u'
+    anchor.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const copyM3u = async () => {
+    try {
+      await navigator.clipboard.writeText(m3u)
+      setCopiedM3u(true)
+      window.setTimeout(() => setCopiedM3u(false), 1800)
+    } catch {
+      setError('Clipboard access was blocked. Use Download M3U instead.')
+    }
   }
 
   const copy = async () => {
@@ -308,6 +345,8 @@ export default function NookLibraryConverter() {
           </div>
           {(error || result.error) && <p role="status" className="mt-3 border-l border-amber-400/70 pl-3 text-xs leading-5 text-amber-200">{error || result.error}</p>}
           <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={downloadM3u} disabled={!result.entries.length} className="inline-flex items-center gap-2 border border-line px-4 py-3 text-[10px] font-bold tracking-[0.16em] transition hover:border-pink disabled:cursor-not-allowed disabled:opacity-40"><Download size={14} /> DOWNLOAD M3U</button>
+            <button type="button" onClick={copyM3u} disabled={!result.entries.length} className="inline-flex items-center gap-2 border border-line px-4 py-3 text-[10px] font-bold tracking-[0.16em] transition hover:border-pink disabled:cursor-not-allowed disabled:opacity-40">{copiedM3u ? <Check size={14} /> : <Clipboard size={14} />}{copiedM3u ? 'M3U COPIED' : 'COPY AS M3U'}</button>
             <button type="button" onClick={download} disabled={!canExport} className="inline-flex items-center gap-2 bg-pink px-5 py-3 text-[10px] font-extrabold tracking-[0.16em] text-black transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"><Download size={14} /> DOWNLOAD NOOK JSON</button>
             <button type="button" onClick={copy} disabled={!result.entries.length && !input.trim().startsWith('{')} className="inline-flex items-center gap-2 border border-line px-4 py-3 text-[10px] font-bold tracking-[0.16em] transition hover:border-pink disabled:cursor-not-allowed disabled:opacity-40">{copied ? <Check size={14} /> : <Clipboard size={14} />}{copied ? 'COPIED' : 'COPY JSON'}</button>
           </div>
