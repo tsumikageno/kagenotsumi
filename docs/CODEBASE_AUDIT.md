@@ -1,13 +1,13 @@
 # Kage no Tsumi — Codebase Audit
 
-**Audit date:** 19 December 2026  
+**Audit date:** 26 December 2026  
 **Repository:** tsumikageno/kagenotsumi  
 **Audited branch:** main  
-**Audited commit:** 8c011f473a848bc81d50881b05dcbc8abe48ec28  
+**Audited commit:** 5e02494cc050ee0138bb9f572e950a7011615e0f  
 **Website:** https://kagenotsumi.vercel.app  
 **Audit method:** Static inspection of source, configuration, tests, workflows, documentation, and assets. No application code was modified. No runtime browser testing or test suite execution was performed as part of this audit.
 
-This audit re-verifies and supersedes the previous audit (14 December 2026, commit 23da1ef). Outdated statements have been replaced with current verified information.
+This audit re-verifies and supersedes the previous audit (19 December 2026, commit 8c011f473a848bc81d50881b05dcbc8abe48ec28). Findings remain consistent; the only intervening commit updated the audit document itself. Outdated statements have been replaced with current verified information.
 
 ---
 
@@ -17,7 +17,7 @@ This audit re-verifies and supersedes the previous audit (14 December 2026, comm
 The project is in good health for its intended purpose as a personal creative brand hub, story site, and collection of local browser utilities. It is a fully client-side Vite + React 19 + TypeScript application with Tailwind CSS. Core functionality is present and structurally sound: brand landing, About, IGN Generator, NOOK Library Converter, Structured Prompt Builder, official Chronicle (Story Hub), Community Archives with local Markdown authoring, Merch concept page, SEO, custom 404, and ErrorBoundary.
 
 ### Stability and Suitability
-Suitable for a personal site. The architecture is simple, maintainable at current scale, and free of unnecessary backend complexity. Community content is correctly isolated as non-canon and browser-local. Recent additions (library converter with bidirectional M3U/JSON support, structured prompt builder) remain fully client-side.
+Suitable for a personal site. The architecture is simple, maintainable at current scale, and free of unnecessary backend complexity. Community content is correctly isolated as non-canon and browser-local. Tool pages (library converter, structured prompt builder) remain fully client-side.
 
 ### Major Strengths
 - Clear separation of official Chronicle (hardcoded, canon) vs Community Archives (localStorage, non-canon).
@@ -27,21 +27,22 @@ Suitable for a personal site. The architecture is simple, maintainable at curren
 - ErrorBoundary with development vs production messaging.
 - CI workflow that runs lint, build, and route/metadata tests.
 - Copy features for code blocks, notes, prompts, and converter output, with error handling.
-- Consistent black/pink visual identity and typography (Cormorant Garamond + Manrope).
+- Consistent black/pink visual identity and typography (Cormorant Garamond + Manrope). Accent color `#FFEAF2` is used on primary CTAs.
 - Local-only processing clearly messaged for archives, prompt drafts, and library conversion.
+- Tagline "NO CAP. JUST CARRY." is consistently applied.
 
 ### Major Weaknesses
 - Custom regex-based Markdown parser is limited and will require ongoing maintenance for edge cases.
 - Community data remains purely local (by design); no cross-device sync.
 - `public/sitemap.xml` is incomplete relative to current public routes.
-- Footer navigation omits some header tools.
+- Footer navigation omits some header tools (Library Converter, Prompt Builder).
 - Test coverage is focused rather than comprehensive (no full UI or browser interaction coverage).
 
 ### Confirmed Functional Problems
 None that constitute immediate breakage from static review. The Markdown link rendering improvements and storage export/import are present and covered by tests.
 
 ### Maintainability Concerns
-Medium. The custom Markdown implementation and localStorage helpers are self-contained. New tool pages are self-contained. No major harmful duplication observed. The site has grown beyond pure story content into practical utilities while remaining a single SPA.
+Medium. The custom Markdown implementation and localStorage helpers are self-contained. Tool pages are self-contained. No major harmful duplication observed. The site has grown beyond pure story content into practical utilities while remaining a single SPA.
 
 ---
 
@@ -65,7 +66,7 @@ Medium. The custom Markdown implementation and localStorage helpers are self-con
 | Utilities | IGN Generator, NOOK Library Converter (JSON ↔ M3U), Structured Prompt Builder | Corresponding page files |
 | Responsive | Tailwind breakpoints used throughout | Multiple components |
 
-**Note on Lost Pages:** No "Lost Pages" feature, route, or content exists in the current codebase. Official content is the Chronicle (three hardcoded chapters). Community Archives are explicitly non-canon.
+**Note on Lost Pages:** No "Lost Pages" feature, route, or content exists in the current codebase. Official content is the Chronicle (three hardcoded chapters in `OFFICIAL_CHAPTERS`). Community Archives are explicitly non-canon and browser-local.
 
 **Potential:** Full responsive, keyboard, and clipboard permission behavior was not runtime-tested.
 
@@ -77,8 +78,8 @@ Medium. The custom Markdown implementation and localStorage helpers are self-con
 **Status: Confirmed**
 
 - No `dangerouslySetInnerHTML` or raw HTML passthrough observed.
-- Content is rendered exclusively through React elements.
-- Links are validated via `safeHref` (`src/components/MarkdownContent.tsx`): only `http:`, `https:`, and `mailto:` are allowed; others render as plain text.
+- Content is rendered exclusively through React elements (`src/components/MarkdownContent.tsx`).
+- Links are validated via `safeHref`: only `http:`, `https:`, and `mailto:` are allowed; others render as plain text.
 - Code blocks render as text content inside `<pre><code>`.
 - Tests confirm link tokenization, safe rendering, unsafe scheme rejection, table rendering, and unclosed fence handling (`tests/markdown.test.mjs`).
 - Clipboard operations include try/catch and user-facing error messages.
@@ -125,6 +126,7 @@ Medium. The custom Markdown implementation and localStorage helpers are self-con
 - Images: banner.jpg (~140 KB), profile.jpg (~75 KB), merch webp (~94 KB); no further optimization pipeline.
 - Social preview images use the same banner across pages (acceptable for brand consistency).
 - `vercel.json` provides SPA fallback rewrite.
+- Base `index.html` includes comprehensive metadata and JSON-LD for the home page.
 
 **Recommended action:** Update `public/sitemap.xml` to include the two tool routes (or generate it from seo-pages.json).
 
@@ -175,7 +177,7 @@ Medium. The custom Markdown implementation and localStorage helpers are self-con
 - Forms have labels and validation feedback.
 - Mobile menu and responsive layouts implemented.
 - Copy buttons have accessible labels.
-- Brand identity (black/pink, #FFEAF2 accents in places, Cormorant Garamond / Manrope) is consistent.
+- Brand identity (black/pink, `#FFEAF2` accents, Cormorant Garamond / Manrope) is consistent.
 
 **Potential:** Full screen-reader and contrast audit was not runtime-tested. Preserve the black/pink identity in any future changes.
 
@@ -194,7 +196,7 @@ Medium. The custom Markdown implementation and localStorage helpers are self-con
 - No browser-based or visual regression tests.
 - No dedicated tests for clipboard failure paths, full Markdown feature matrix, or UI edit/delete flows.
 
-**Gaps:** Additional Markdown edge cases, clipboard permission failures, edit/delete flows, and UI-level tests for the new tools.
+**Gaps:** Additional Markdown edge cases, clipboard permission failures, edit/delete flows, and UI-level tests for the tool pages.
 
 ---
 
@@ -262,8 +264,8 @@ No Critical or High severity issues identified in static review.
 - Tests were not executed as part of this audit (CI configuration and test source were reviewed).
 - Line numbers are approximate where cited; always verify against the current commit.
 - Browser-specific behavior (localStorage quotas, clipboard permissions, contrast ratios) was not measured.
-- Previous audit (14 December 2026) was re-verified; outdated claims (missing export/import, missing storage tests) have been corrected.
+- Previous audit (19 December 2026) was re-verified; findings remain consistent with the current commit.
 
 ---
 
-*Audit performed on main @ 8c011f473a848bc81d50881b05dcbc8abe48ec28. Application code, tests, and configuration were not modified.*
+*Audit performed on main @ 5e02494cc050ee0138bb9f572e950a7011615e0f. Application code, tests, and configuration were not modified.*
